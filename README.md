@@ -2,7 +2,7 @@
 
 An orchestrator / executor workflow for coding agents. One session plans and verifies; fresh subagents do the work one task at a time; nothing counts as done until it has been reviewed and checked against real evidence.
 
-It is built for Claude Code and ships as a skill plus three agent definitions. The skill is plain Markdown, so the procedure can also be used as instructions for other agent tools.
+Orchaex has a [Claude Code setup](#install-claude-code) and a [Codex setup](docs/CODEX.md). The Codex skill can also be imported into ChatGPT.
 
 orchaex is meant for work that is large enough to go wrong: multi-file changes, multi-step builds, security audits, CTF and reverse-engineering campaigns. For questions and quick edits it stays out of the way.
 
@@ -58,6 +58,7 @@ The security playbook adds a pipeline for audits, vulnerability research, CTFs, 
 | `agents/executor.md` | Implementer subagent |
 | `agents/reviewer.md` | Read-only reviewer, validator, verifier and refuter |
 | `agents/orchestrator.md` | Optional main-session agent |
+| `codex/` | Codex profile, executor agent and skill for Codex and ChatGPT |
 | `workflows/orchaex-run.js` | The same loop as a workflow script with fixed control flow |
 | `evals/` | Harness for comparing a single session against the orchestrated loop on your own tasks |
 | `docs/` | Guides: [evals](docs/EVALS.md), [workflow script](docs/WORKFLOW.md), [unattended runs](docs/BACKGROUND.md), [CLAUDE.md snippet](docs/claude-md-snippet.md) |
@@ -102,7 +103,9 @@ Role-based delegation is one part of getting reliable work out of agents. The re
 
 ## Models
 
-The agent files use Claude Code model aliases: `opus` for the executor and reviewer, `fable` for the orchestrator agent and for escalation. Change the `model:` line in each file to suit your plan. Two things are worth keeping whatever you choose: set the model explicitly for every subagent, and do not pair a strong planner with a much weaker executor, since the executor does most of the work.
+**Claude Code.** The agent files use `fable` for the orchestrator and escalation, and `opus` for the executor and reviewer. Change the `model:` line in each file to suit your plan.
+
+**Codex.** The Orchaex profile selects GPT-6.3 Astra at Medium. The executor agent selects GPT-6.2 Sol at High. The reviewer uses the runtime default. See [Codex and ChatGPT setup](docs/CODEX.md).
 
 The main session orchestrates on whatever model it is running; a session cannot change its own model.
 
