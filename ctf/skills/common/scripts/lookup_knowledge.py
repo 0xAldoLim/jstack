@@ -44,7 +44,7 @@ def search(root: Path, query: str, category: str | None = None, limit: int = 5):
     directories = [root / category] if category else [root / name for name in sorted(CATEGORIES)]
     for directory in directories:
         for path in sorted(directory.rglob("*.md")):
-            if path.name in {"SKILL.md", "INDEX.md"}:
+            if path.name in {"SKILL.md", "INDEX.md"} or path == directory / "README.md":
                 continue
             found = list(sections(path))
             # A file title covers every child and otherwise wins broad searches.

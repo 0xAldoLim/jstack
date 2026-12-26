@@ -53,7 +53,7 @@ Results include exact section lines. Read that range before loading another refe
 - [references/scope.md](references/scope.md) — In scope; Out of scope; Boundaries; 1 further searchable sections
 - [references/tooling.md](references/tooling.md) — Tiers; Cross-platform; Fallback ladder; 1 further searchable sections
 - [references/verification.md](references/verification.md) — Provenance ladder; Independent verification; CTF-ABACUS provenance lesson; 3 further searchable sections
-- [references/workflow.md](references/workflow.md) — FAST; EXPERT; Failure classification; 5 further searchable sections
+- [references/workflow.md](references/workflow.md) — FAST; EXPERT; Failure classification; 6 further searchable sections
 
 ## Cross-category pivots
 

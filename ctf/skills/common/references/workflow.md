@@ -90,3 +90,16 @@ Escalate from FAST to EXPERT when any of these is true:
 - a remote instance repeatedly fails health checks (stop remote work, keep local work).
 
 Do not escalate merely because the task is unfamiliar; use [novel problems](novel-problems.md) first.
+
+## Campaigns with several solvers
+
+For hard or multi-part challenges where one agent is not enough. Use the lightest setup that fits, because every extra solver costs tokens.
+
+- Recon in parallel (file type, protections, strings, imports, sections, network surface), then build the hypothesis tree in `solve/HYPOTHESES.md`.
+- **Choosing what to try next.** List every open leaf of the tree, rank them by likelihood of success given current evidence, and take the top one. Do not simply continue the most recent thread.
+- **Independent attempts over one overloaded solver.** One solver per hypothesis, each with a fresh context and its own working directory. For a hard target, two or three independent attempts at the same hypothesis beat one agent juggling many.
+- **Budgets and stall signals.** Give each solver a step budget in the brief (default about 25 tool actions). Most solves land early; a solver that reaches its budget, or has two failed approaches, or learned nothing new in its last round, stops and reports STALLED with a summary of what it tried and what it learned. Do not extend it: re-plan from the tree.
+- **Model fit.** A strong planner cannot rescue a weak solver. Start solvers on a strong model and move up a tier on a stall signal, not on a timer.
+- **Long output.** Have the solver summarize long tool output (what it shows, with the exact lines that matter) and save the raw output to a file. Do not truncate blindly.
+- Persist state in `solve/HYPOTHESES.md`: hypotheses tried, artifacts produced, offsets, keys, partial flags. Resume from it; never redo work.
+- A solve counts only when the user saw the platform accept the flag, or it matches the format and rerunning the saved solve script from a clean state reproduces it. Unverified "flags" are reported as candidates.

@@ -50,7 +50,7 @@ def build_index(root: Path, category: str) -> str:
         lines.append("Start modern parser/runtime cases with [modern-playbook.md](modern-playbook.md); preserve earlier variants in the catalog.")
     lines.extend(["", "## File catalog", ""])
     for path in sorted(directory.rglob("*.md"), key=lambda item: item.relative_to(directory).as_posix().casefold()):
-        if path.name in {"INDEX.md", "SKILL.md"}:
+        if path.name in {"INDEX.md", "SKILL.md"} or path == directory / "README.md":
             continue
         topics = headings(path)
         # All sections remain searchable; the index stays compact even for long references.
