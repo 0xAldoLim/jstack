@@ -83,6 +83,18 @@ for plugin in market["plugins"]:
         bad(manifest, "name does not match the marketplace")
 
 
+def check_modes() -> None:
+    """Scripts that people run by path must be executable in git. Windows drops the bit without a word."""
+    import subprocess
+
+    listing = subprocess.run(["git", "ls-files", "-s", "core/skills"], cwd=ROOT, capture_output=True, text=True)
+    launchers = {"watch-pr", "statechart", "java.ts"}
+    for line in listing.stdout.splitlines():
+        meta, name = line.split("\t")
+        if (name.endswith(".sh") or name.rsplit("/", 1)[-1] in launchers) and not meta.startswith("100755"):
+            errors.append(f"{name}: not executable, run git update-index --chmod=+x")
+
+
 def check_rename() -> None:
     """Rename joji in a copy and back again. The copy must end up as it started."""
     import os
@@ -114,6 +126,7 @@ def check_rename() -> None:
             errors.append(f"renaming there and back changed {sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))}")
 
 
+check_modes()
 check_rename()
 if errors:
     print("\n".join(errors))
