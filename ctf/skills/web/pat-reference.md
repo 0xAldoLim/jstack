@@ -8,7 +8,7 @@ If the hash above is stale, the install script always fetches current `master`.
 
 ## How to use this index
 
-Local curated payloads live in `ctf-web/*.md`. Bulk wordlists live in the external PAT checkout (gitignored, never vendored).
+Local curated payloads live in `web/*.md`. Bulk wordlists live in the external PAT checkout (gitignored, never vendored).
 This file maps each local section to the corresponding PAT directory so you can jump to bulk payloads instantly.
 
 - Offline / no PAT clone: exemplar payloads below still work.
@@ -37,7 +37,7 @@ All paths are relative to the PAT root (`PayloadsAllTheThings/`).
 | `node-and-prototype.md` — Prototype pollution | `Prototype Pollution/` | `Prototype Pollution/README.md` |
 | `field-notes.md` — quick-ref for all of the above | (all of the above) | `README.md` table of contents → per-folder README |
 
-Grep tip: `grep -R "PayloadsAllTheThings" ctf-web/ --include="*.md"` and `Glob ctf-web/payloads/PayloadsAllTheThings/**/*.md` / `Grep <pattern> ctf-web/payloads/PayloadsAllTheThings`.
+Grep tip: `grep -R "PayloadsAllTheThings" web/ --include="*.md"` and `Glob web/payloads/PayloadsAllTheThings/**/*.md` / `Grep <pattern> web/payloads/PayloadsAllTheThings`.
 
 ## Exemplar payloads (offline-safe, attributed)
 
@@ -147,50 +147,50 @@ Once cloned, these cover the most common CTF triage paths. All use `example.com`
 
 ```bash
 # Find a specific bypass class without knowing the exact PAT subfolder
-grep -R -i "waf.*bypass" "ctf-web/payloads/PayloadsAllTheThings" | head -20
+grep -R -i "waf.*bypass" "web/payloads/PayloadsAllTheThings" | head -20
 
 # XSS — filter evasion variants
-grep -R "onerror" "ctf-web/payloads/PayloadsAllTheThings/XSS Injection" | head
+grep -R "onerror" "web/payloads/PayloadsAllTheThings/XSS Injection" | head
 
 # SQLi — DB-specific
-ls "ctf-web/payloads/PayloadsAllTheThings/SQL Injection"
-grep -R "information_schema" "ctf-web/payloads/PayloadsAllTheThings/SQL Injection" | head
+ls "web/payloads/PayloadsAllTheThings/SQL Injection"
+grep -R "information_schema" "web/payloads/PayloadsAllTheThings/SQL Injection" | head
 
 # SSRF — cloud metadata + URL parser differentials
-grep -R "169.254.169.254" "ctf-web/payloads/PayloadsAllTheThings/Server Side Request Forgery" | head
+grep -R "169.254.169.254" "web/payloads/PayloadsAllTheThings/Server Side Request Forgery" | head
 
 # SSTI — engine-specific
-grep -R "__globals__" "ctf-web/payloads/PayloadsAllTheThings/Server Side Template Injection" | head
+grep -R "__globals__" "web/payloads/PayloadsAllTheThings/Server Side Template Injection" | head
 
 # LFI — wrapper / traversal
-grep -R "php://filter" "ctf-web/payloads/PayloadsAllTheThings/File Inclusion" | head
-grep -R "etc/passwd" "ctf-web/payloads/PayloadsAllTheThings/Directory Traversal" | head
+grep -R "php://filter" "web/payloads/PayloadsAllTheThings/File Inclusion" | head
+grep -R "etc/passwd" "web/payloads/PayloadsAllTheThings/Directory Traversal" | head
 
 # Upload — polyglot / extension tricks
-grep -R "phtml" "ctf-web/payloads/PayloadsAllTheThings/Upload Insecure Files" | head
+grep -R "phtml" "web/payloads/PayloadsAllTheThings/Upload Insecure Files" | head
 
 # Command injection — separator / encoding
-grep -R "curl.*example.com" "ctf-web/payloads/PayloadsAllTheThings/Command Injection" | head
+grep -R "curl.*example.com" "web/payloads/PayloadsAllTheThings/Command Injection" | head
 ```
 
 PAT also ships `Intruder/` subfolders per category (Burp Intruder wordlists):
 
 ```bash
-ls "ctf-web/payloads/PayloadsAllTheThings/XSS Injection/Intruder"
-ls "ctf-web/payloads/PayloadsAllTheThings/SQL Injection/Intruder"
-ls "ctf-web/payloads/PayloadsAllTheThings/Command Injection/Intruder"
-ls "ctf-web/payloads/PayloadsAllTheThings/Directory Traversal/Intruder"
+ls "web/payloads/PayloadsAllTheThings/XSS Injection/Intruder"
+ls "web/payloads/PayloadsAllTheThings/SQL Injection/Intruder"
+ls "web/payloads/PayloadsAllTheThings/Command Injection/Intruder"
+ls "web/payloads/PayloadsAllTheThings/Directory Traversal/Intruder"
 ```
 
 ## Relationship to local technique files
 
-Local files (`ctf-web/*.md`) are curated narratives: each payload has a CTF writeup, trigger condition, and note.
+Local files (`web/*.md`) are curated narratives: each payload has a CTF writeup, trigger condition, and note.
 PAT is the bulk complement: hundreds of raw variants per class, no narrative, ideal for brute-forcing filters and WAFs.
 Use local files to understand *why* a class works; use PAT to enumerate *all* variants.
 
 | Need | Use |
 |---|---|
-| Understand trigger + write exploit chain | Local `ctf-web/*.md` |
+| Understand trigger + write exploit chain | Local `web/*.md` |
 | Enumerate filter/WAF bypasses | PAT bulk (`Intruder/`, `README.md` variants) |
 | Offline / no network | This file exemplars + local files |
 | Online / bulk brute-force | PAT clone + grep recipes above |
@@ -200,7 +200,7 @@ Use local files to understand *why* a class works; use PAT to enumerate *all* va
 - PAT directory names contain spaces (e.g., `XSS Injection`). Always quote paths in shell.
 - PAT default branch is `master`. Shallow clone (`--depth 1`) is fast; full history is unnecessary.
 - `PayloadsAllTheThings/.github/` and `Methodology and Resources/` are meta-docs, not payloads — skip when grepping.
-- For CVEs that have dedicated PAT folders (e.g., `CVE Exploits/`), cross-check `ctf-web/cves.md` first.
+- For CVEs that have dedicated PAT folders (e.g., `CVE Exploits/`), cross-check `web/cves.md` first.
 
 ## Installation
 
@@ -217,12 +217,12 @@ Manual alternative:
 
 ```bash
 PAT_DIR="$HOME/.ctf-tools/PayloadsAllTheThings"
-WEB_PAT_DIR="ctf-web/payloads/PayloadsAllTheThings"
+WEB_PAT_DIR="web/payloads/PayloadsAllTheThings"
 
 # primary location
 git clone --depth 1 https://github.com/swisskyrepo/PayloadsAllTheThings.git "$PAT_DIR"
 
-# symlink so Glob/Grep find it under ctf-web (preferred)
+# symlink so Glob/Grep find it under web (preferred)
 mkdir -p "$(dirname "$WEB_PAT_DIR")"
 ln -sfn "$PAT_DIR" "$WEB_PAT_DIR"
 
@@ -242,21 +242,21 @@ git -C ~/.ctf-tools/PayloadsAllTheThings pull --ff-only
 bash scripts/install_ctf_tools.sh pat --force
 ```
 
-All PAT paths are gitignored (`ctf-web/payloads/`, `PayloadsAllTheThings/`, `.ctf-tools/`). No PAT files are vendored.
+All PAT paths are gitignored (`web/payloads/`, `PayloadsAllTheThings/`, `.ctf-tools/`). No PAT files are vendored.
 
 ## Usage from agent (lazy on-demand clone)
 
 Minimal on-demand clone (required snippet):
 
 ```bash
-PAT_DIR="ctf-web/payloads/PayloadsAllTheThings"
+PAT_DIR="web/payloads/PayloadsAllTheThings"
 [ -d "$PAT_DIR/.git" ] || git clone --depth 1 https://github.com/swisskyrepo/PayloadsAllTheThings.git "$PAT_DIR"
 ```
 
 Extended check with fallback (handles both install locations):
 
 ```bash
-PAT_DIR="ctf-web/payloads/PayloadsAllTheThings"
+PAT_DIR="web/payloads/PayloadsAllTheThings"
 FALLBACK="$HOME/.ctf-tools/PayloadsAllTheThings"
 if [ ! -d "$PAT_DIR/.git" ] && [ ! -d "$FALLBACK/.git" ]; then
   git clone --depth 1 https://github.com/swisskyrepo/PayloadsAllTheThings.git "$PAT_DIR" 2>/dev/null \
@@ -270,15 +270,15 @@ ls "$PAT_DIR/SQL Injection" | head -5
 Then search bulk payloads:
 
 ```bash
-grep -r "union select" "ctf-web/payloads/PayloadsAllTheThings/SQL Injection" | head
-grep -r "onerror" "ctf-web/payloads/PayloadsAllTheThings/XSS Injection" | head
+grep -r "union select" "web/payloads/PayloadsAllTheThings/SQL Injection" | head
+grep -r "onerror" "web/payloads/PayloadsAllTheThings/XSS Injection" | head
 ```
 
 Or via agent tools:
 
 ```
-Glob ctf-web/payloads/PayloadsAllTheThings/**/*.md
-Grep "SSTI.*os\.popen" ctf-web/payloads/PayloadsAllTheThings
+Glob web/payloads/PayloadsAllTheThings/**/*.md
+Grep "SSTI.*os\.popen" web/payloads/PayloadsAllTheThings
 ```
 
 ## License & attribution
@@ -289,6 +289,6 @@ Content is for educational and research use; only test on systems you have permi
 
 ## Cross-references
 
-- `ctf-web/SKILL.md` → Additional Resources → this file
-- `ctf-web/field-notes.md` → footer cross-ref → this file
+- `web/SKILL.md` → Additional Resources → this file
+- `web/field-notes.md` → footer cross-ref → this file
 - Upstream docs: [PayloadsAllTheThings README](https://github.com/swisskyrepo/PayloadsAllTheThings)

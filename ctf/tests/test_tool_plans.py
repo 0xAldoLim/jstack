@@ -4,17 +4,17 @@ import sys
 from pathlib import Path
 import install_tools
 from enrich_from_sources import compare
-ROOT=Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "skills"
 
 def test_same_heading_different_body_requires_review():
-    old={'title':'parser','body':'## parser\nold version 2.1','category':'ctf-web','path':'old.md'}
+    old={'title':'parser','body':'## parser\nold version 2.1','category':'web','path':'old.md'}
     new={**old,'body':'## parser\nnew namespace version 3.2'}
     assert compare(new,[old])[2]=='inbox'
     assert compare(old,[old])[2]=='skipped'
 
 def test_dry_run_does_not_create_venv(tmp_path):
     venv=tmp_path/'no-write'
-    result=subprocess.run([sys.executable,str(ROOT/'scripts/install_tools.py'),'all','--dry-run','--venv',str(venv)],capture_output=True,text=True)
+    result=subprocess.run([sys.executable,str(ROOT/'common/scripts/install_tools.py'),'all','--dry-run','--venv',str(venv)],capture_output=True,text=True)
     assert result.returncode==0,result.stderr
     plan=json.loads(result.stdout)
     assert plan['heavy_explicit'] is False and 'torch' not in plan['missing_python']

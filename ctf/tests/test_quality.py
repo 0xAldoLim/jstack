@@ -7,15 +7,15 @@ import pytest
 from check_repository_safety import scan
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "skills"
 
 
 def test_no_new_secrets_or_live_infrastructure() -> None:
-    assert scan(ROOT) == []
+    assert scan(ROOT.parents[1]) == []
 
 
 def test_python_scripts_compile() -> None:
-    result = subprocess.run([sys.executable, "-m", "compileall", "-q", str(ROOT / "scripts")], check=False)
+    result = subprocess.run([sys.executable, "-m", "compileall", "-q", str(ROOT / "common/scripts")], check=False)
     assert result.returncode == 0
 
 
@@ -26,6 +26,6 @@ def test_shell_scripts_parse() -> None:
         shell = str(git_bash) if git_bash.is_file() else None
     if shell is None:
         pytest.skip('POSIX shell unavailable on this host')
-    for path in (ROOT / "install.sh", ROOT / "scripts" / "install_ctf_tools.sh"):
+    for path in (ROOT.parents[1] / "install.sh", ROOT / "common/scripts" / "install_ctf_tools.sh"):
         result = subprocess.run([shell, "-n", str(path)], check=False)
         assert result.returncode == 0

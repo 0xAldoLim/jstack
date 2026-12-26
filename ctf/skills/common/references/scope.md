@@ -25,4 +25,4 @@ Request smuggling, cache poisoning, races and controlled crashes require an isol
 
 Create `solve/scope.json` from [the template](../assets/scope.json) before remote work. Record the exact target, provenance from the description, intended boundary, exclusions and a per-experiment budget. The health helper needs `kind` and `target`.
 
-Full policy, including escape and redirect rules: [docs/SCOPE.md](../../docs/SCOPE.md).
+Full policy, including escape and redirect rules: [docs/SCOPE.md](../docs/SCOPE.md).

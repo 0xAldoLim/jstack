@@ -15,6 +15,8 @@ from pathlib import Path
 
 import yaml
 
+from lookup_knowledge import CATEGORIES
+
 MAX_BODY_TOKENS = 1700
 MAX_CATEGORY_LOAD_TOKENS = 3200
 MAX_DESCRIPTION_CHARS = 1024
@@ -51,21 +53,21 @@ def audit(root: Path) -> dict:
             "compatibility_chars": len(str(metadata.get("compatibility", ""))),
             "license": metadata.get("license"),
         }
-    common = skills.get("ctf-common", {})
+    common = skills.get("common", {})
     category_load = {}
     for name, item in skills.items():
-        if name.startswith("ctf-") and name != "ctf-common":
+        if name in CATEGORIES and name != "common":
             category_load[name] = item["body_tokens"] + common.get("body_tokens", 0)
     listing_chars = sum(item["description_chars"] for item in skills.values())
     violations = []
     for name, item in skills.items():
-        if item["body_tokens"] > (1100 if name == "solve-challenge" else MAX_BODY_TOKENS):
+        if item["body_tokens"] > (1100 if name == "slopctf" else MAX_BODY_TOKENS):
             violations.append(f"{name}: body ~{item['body_tokens']} tokens exceeds budget")
         if item["description_chars"] > MAX_DESCRIPTION_CHARS:
             violations.append(f"{name}: description exceeds {MAX_DESCRIPTION_CHARS} characters")
         if item["compatibility_chars"] > MAX_COMPATIBILITY_CHARS:
             violations.append(f"{name}: compatibility exceeds {MAX_COMPATIBILITY_CHARS} characters")
-        if not item["license"] and (name.startswith("ctf-") or name == "solve-challenge"):
+        if not item["license"] and (name in CATEGORIES or name == "slopctf"):
             violations.append(f"{name}: missing license")
     for name, tokens in category_load.items():
         if tokens > MAX_CATEGORY_LOAD_TOKENS:
@@ -107,7 +109,7 @@ def compare(report: dict, baseline_path: Path) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()

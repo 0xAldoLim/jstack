@@ -37,7 +37,7 @@ python3 <bundle>/scripts/triage_artifacts.py . --max-files 100
 python3 <bundle>/scripts/extract_archive.py supplied.zip --output work/unpacked
 python3 <bundle>/scripts/crypto_helpers.py --help
 python3 <bundle>/scripts/pwn_payloads.py --help
-python3 <bundle>/ctf-web/scripts/async_fuzz.py --help
+python3 <bundle>/../web/scripts/async_fuzz.py --help
 ```
 
 Crypto helpers use exact arithmetic and verify candidates; they do not contact instances. Payload builders require measured offsets/addresses and produce local data, not exploits that automatically run. Archive extraction refuses links/traversal/devices and expanded-size excess. For intentionally malicious archive behavior, build a dedicated disposable reproduction rather than disabling the general extractor's guards. A dependency or GPU failure is a tool setup issue, not evidence that a challenge is unsolvable.

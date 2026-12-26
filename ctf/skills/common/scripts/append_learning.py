@@ -22,7 +22,7 @@ from learning_lib import (
 
 
 def append_record(root: Path, source: Path, approved: bool = False) -> Path:
-    directory = root / 'knowledge'
+    directory = root / 'common/knowledge'
     directory.mkdir(parents=True, exist_ok=True)
     lock = directory / '.learning.lock'
     try:
@@ -60,7 +60,7 @@ def _append_record(root: Path, source: Path, approved: bool = False) -> Path:
         destination = destination.with_name(destination.stem + '-' + suffix + '.md')
     catalog = root / record["category"] / 'LEARNED.md'
     index = root / record["category"] / 'INDEX.md'
-    ledger = root / 'knowledge/learning-ledger.jsonl'
+    ledger = root / 'common/knowledge/learning-ledger.jsonl'
     protected = (catalog, index, ledger)
     snapshots = {path: path.read_bytes() if path.exists() else None for path in protected}
     created = False
@@ -95,7 +95,7 @@ def _append_record(root: Path, source: Path, approved: bool = False) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("record", type=Path)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--approved", action="store_true", help="resolve a semantic review; cannot bypass verification gates")
     args = parser.parse_args()
     try:

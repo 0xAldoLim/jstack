@@ -11,24 +11,24 @@ from typing import Any
 
 
 SIGNALS: dict[str, tuple[str, ...]] = {
-    "ctf-forensics": ("pcap", "pcapng", "memory dump", "disk image", "evtx", "volatility", "steganography", "stego", "spectrogram", "packet timing", "deleted file", "wireshark", "carving", "usb", "bluetooth", "exif", "audio", "video"),
-    "ctf-web": ("http", "https", "next.js", "javascript chunk", "sql injection", "xss", "ssti", "ssrf", "xxe", "jwt", "cookie", "graphql", "template", "oauth", "saml", "csrf", "deserialization", "prototype pollution", "request smuggling", "cache poisoning", "admin bot", "api"),
-    "ctf-pwn": ("buffer overflow", "stack overflow", "format string", "heap", "rop", "srop", "shellcode", "ret2libc", "ret2win", "memory corruption", "use after free", "uaf", "tcache", "crash", "seccomp", "kernel module", "sandbox escape"),
-    "ctf-crypto": ("rsa", "aes", "ecb", "cbc", "gcm", "aead", "ecc", "cipher", "encrypt", "modulus", "lattice", "lwe", "hnp", "coppersmith", "nonce", "signature", "prng", "mersenne", "diffie", "discrete log", "oracle", "ntru", "kyber"),
-    "ctf-reverse": ("elf", "binary", "apk", "wasm", "macho", ".net", "dotnet", "firmware", "bytecode", "custom vm", "obfuscated", "packed", "decompile", "disassemble", "anti-debug", "ghidra", "pyinstaller"),
-    "ctf-osint": ("identify landmark", "geolocate", "social media", "username", "wayback", "whois", "public records", "reverse image", "satellite", "map", "archive", "metadata", "flight", "vessel", "certificate transparency"),
-    "ctf-malware": ("malware", "c2", "beacon", "ransomware", "process injection", "packed pe", "yara", "trojan", "macro", "powershell", "shellcode", "unpack", "config extraction", "anti-vm"),
-    "ctf-ai-ml": ("machine learning", "neural network", "model extraction", "adversarial example", "prompt injection", "lora", "llm", "rag", "tokenizer", "tensor", "huggingface", "agent security"),
-    "ctf-misc": ("pyjail", "bash jail", "esolang", "brainfuck", "unicode puzzle", "qr", "rf", "sdr", "logic puzzle", "restricted shell", "encoding", "base64", "constraint", "z3", "game", "puzzle"),
+    "forensics": ("pcap", "pcapng", "memory dump", "disk image", "evtx", "volatility", "steganography", "stego", "spectrogram", "packet timing", "deleted file", "wireshark", "carving", "usb", "bluetooth", "exif", "audio", "video"),
+    "web": ("http", "https", "next.js", "javascript chunk", "sql injection", "xss", "ssti", "ssrf", "xxe", "jwt", "cookie", "graphql", "template", "oauth", "saml", "csrf", "deserialization", "prototype pollution", "request smuggling", "cache poisoning", "admin bot", "api"),
+    "pwn": ("buffer overflow", "stack overflow", "format string", "heap", "rop", "srop", "shellcode", "ret2libc", "ret2win", "memory corruption", "use after free", "uaf", "tcache", "crash", "seccomp", "kernel module", "sandbox escape"),
+    "crypto": ("rsa", "aes", "ecb", "cbc", "gcm", "aead", "ecc", "cipher", "encrypt", "modulus", "lattice", "lwe", "hnp", "coppersmith", "nonce", "signature", "prng", "mersenne", "diffie", "discrete log", "oracle", "ntru", "kyber"),
+    "reverse": ("elf", "binary", "apk", "wasm", "macho", ".net", "dotnet", "firmware", "bytecode", "custom vm", "obfuscated", "packed", "decompile", "disassemble", "anti-debug", "ghidra", "pyinstaller"),
+    "osint": ("identify landmark", "geolocate", "social media", "username", "wayback", "whois", "public records", "reverse image", "satellite", "map", "archive", "metadata", "flight", "vessel", "certificate transparency"),
+    "malware": ("malware", "c2", "beacon", "ransomware", "process injection", "packed pe", "yara", "trojan", "macro", "powershell", "shellcode", "unpack", "config extraction", "anti-vm"),
+    "ai-ml": ("machine learning", "neural network", "model extraction", "adversarial example", "prompt injection", "lora", "llm", "rag", "tokenizer", "tensor", "huggingface", "agent security"),
+    "misc": ("pyjail", "bash jail", "esolang", "brainfuck", "unicode puzzle", "qr", "rf", "sdr", "logic puzzle", "restricted shell", "encoding", "base64", "constraint", "z3", "game", "puzzle"),
 }
 
 EXTENSION_SIGNALS = {
-    ".pcap": "ctf-forensics", ".pcapng": "ctf-forensics", ".evtx": "ctf-forensics",
-    ".raw": "ctf-forensics", ".e01": "ctf-forensics", ".dd": "ctf-forensics",
-    ".apk": "ctf-reverse", ".wasm": "ctf-reverse", ".pyc": "ctf-reverse",
-    ".elf": "ctf-reverse", ".so": "ctf-reverse", ".dll": "ctf-reverse", ".exe": "ctf-reverse",
-    ".sage": "ctf-crypto", ".pcap.gz": "ctf-forensics",
-    ".html": "ctf-web", ".php": "ctf-web", ".js": "ctf-web",
+    ".pcap": "forensics", ".pcapng": "forensics", ".evtx": "forensics",
+    ".raw": "forensics", ".e01": "forensics", ".dd": "forensics",
+    ".apk": "reverse", ".wasm": "reverse", ".pyc": "reverse",
+    ".elf": "reverse", ".so": "reverse", ".dll": "reverse", ".exe": "reverse",
+    ".sage": "crypto", ".pcap.gz": "forensics",
+    ".html": "web", ".php": "web", ".js": "web",
 }
 
 
@@ -66,21 +66,21 @@ def classify(facts: dict[str, Any]) -> dict[str, Any]:
     for file in facts.get("files", []):
         suffix = file["suffix"]
         category = EXTENSION_SIGNALS.get(suffix) or EXTENSION_SIGNALS.get(Path(file["name"]).suffix.lower())
-        if file.get('magic') in {'native','wasm'}: category='ctf-reverse'
+        if file.get('magic') in {'native','wasm'}: category='reverse'
         if category:
             scores[category] += 3
             evidence[category].append(f"artifact: {file['name']}")
     has_native = any(f.get('magic') == 'native' or Path(f["name"]).suffix.lower() in {".elf", ".so", ".exe", ".dll"} for f in facts.get("files", []))
     if has_native and any(term in text for term in ('buffer overflow','memory corruption','use after free','format string','ret2libc')):
-        scores["ctf-pwn"] += 3
-        evidence["ctf-pwn"].append("native artifact plus exploitation primitive")
+        scores["pwn"] += 3
+        evidence["pwn"].append("native artifact plus exploitation primitive")
     if has_native and any(term in text for term in ("custom cipher", "crypto routine", "modular arithmetic")):
-        scores["ctf-reverse"] += 3
-        scores["ctf-crypto"] += 2
-        evidence["ctf-reverse"].append("cryptographic implementation must be reversed")
-        evidence["ctf-crypto"].append("secondary cryptanalysis dependency")
+        scores["reverse"] += 3
+        scores["crypto"] += 2
+        evidence["reverse"].append("cryptographic implementation must be reversed")
+        evidence["crypto"].append("secondary cryptanalysis dependency")
     ranked = sorted(scores, key=lambda category: (-scores[category], category))
-    primary = ranked[0] if scores[ranked[0]] else "solve-challenge"
+    primary = ranked[0] if scores[ranked[0]] else "slopctf"
     secondaries = [category for category in ranked[1:] if scores[category] and scores[category] >= max(2, scores[ranked[0]] - 4)][:2]
     top = scores[ranked[0]]
     confidence = "high" if top >= 6 and (len(ranked) < 2 or top - scores[ranked[1]] >= 2) else "medium" if top >= 3 else "low"

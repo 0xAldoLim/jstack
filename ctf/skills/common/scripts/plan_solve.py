@@ -23,16 +23,16 @@ EXPERT_TERMS = {
 }
 
 FIRST_CHECKS = {
-    "ctf-web": ["Map one baseline route/status/auth state", "Trace one source sink or reflected input", "Capture one cookie/session/role assumption"],
-    "ctf-pwn": ["Record checksec, interpreter, libc/loader and input path", "Read source/imports for one corruption primitive", "Reproduce one local crash or leak with the supplied runtime"],
-    "ctf-crypto": ["Parse exact parameters, encodings and direction", "Test one invariant on a supplied sample", "Establish oracle query/error/timing baseline"],
-    "ctf-reverse": ["Identify format, architecture and runtime", "Locate strings/imports and the success/check site", "Trace one short input through the decisive routine"],
-    "ctf-forensics": ["Hash and identify the artifact/container", "Extract one structural layer (protocol, filesystem, stream)", "Recover one artifact and verify its hash/round-trip"],
-    "ctf-osint": ["Extract metadata/OCR/text clues", "Run one reverse-image/map/archive check", "Corroborate one clue with an independent source"],
-    "ctf-malware": ["Hash, identify format and imports", "Decode one stage or config string offline", "Emulate one decisive behavior in isolation"],
-    "ctf-ai-ml": ["Inspect container/config/tensor metadata", "Check tokenizer, preprocessing and scoring boundary", "Run one tiny forward pass or bounded transcript"],
-    "ctf-misc": ["Identify magic, alphabet and grammar", "Collect two input/output pairs", "Solve or trace one tiny instance"],
-    "solve-challenge": ["Inventory files, magic, sizes and hashes", "Classify from evidence and choose one primary skill", "Run the cheapest decisive check"],
+    "web": ["Map one baseline route/status/auth state", "Trace one source sink or reflected input", "Capture one cookie/session/role assumption"],
+    "pwn": ["Record checksec, interpreter, libc/loader and input path", "Read source/imports for one corruption primitive", "Reproduce one local crash or leak with the supplied runtime"],
+    "crypto": ["Parse exact parameters, encodings and direction", "Test one invariant on a supplied sample", "Establish oracle query/error/timing baseline"],
+    "reverse": ["Identify format, architecture and runtime", "Locate strings/imports and the success/check site", "Trace one short input through the decisive routine"],
+    "forensics": ["Hash and identify the artifact/container", "Extract one structural layer (protocol, filesystem, stream)", "Recover one artifact and verify its hash/round-trip"],
+    "osint": ["Extract metadata/OCR/text clues", "Run one reverse-image/map/archive check", "Corroborate one clue with an independent source"],
+    "malware": ["Hash, identify format and imports", "Decode one stage or config string offline", "Emulate one decisive behavior in isolation"],
+    "ai-ml": ["Inspect container/config/tensor metadata", "Check tokenizer, preprocessing and scoring boundary", "Run one tiny forward pass or bounded transcript"],
+    "misc": ["Identify magic, alphabet and grammar", "Collect two input/output pairs", "Solve or trace one tiny instance"],
+    "slopctf": ["Inventory files, magic, sizes and hashes", "Classify from evidence and choose one primary skill", "Run the cheapest decisive check"],
 }
 
 
@@ -50,7 +50,7 @@ def plan(facts: dict, *, stuck: bool = False, failed_attempts: int = 0) -> dict:
         reasons.append("expert signals: " + ", ".join(sorted(triggers)[:5]))
     if reasons:
         mode = "expert"
-    elif classification["confidence"] in {"high", "medium"} and classification["primary_category"] != "solve-challenge":
+    elif classification["confidence"] in {"high", "medium"} and classification["primary_category"] != "slopctf":
         mode = "fast"
         reasons.append("clear category with a short expected path")
     else:
@@ -63,7 +63,7 @@ def plan(facts: dict, *, stuck: bool = False, failed_attempts: int = 0) -> dict:
         "secondary_categories": classification["secondary_categories"],
         "confidence": classification["confidence"],
         "reasons": reasons,
-        "first_checks": FIRST_CHECKS.get(classification["primary_category"], FIRST_CHECKS["solve-challenge"]),
+        "first_checks": FIRST_CHECKS.get(classification["primary_category"], FIRST_CHECKS["slopctf"]),
         "stop_conditions": [
             "two changed tests with no new discriminating evidence",
             "the branch exceeds its request/query/time budget",

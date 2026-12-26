@@ -1,5 +1,5 @@
 ---
-name: ctf-pwn
+name: pwn
 description: "Exploit CTF native memory corruption and low-level primitives. Use for confirmed stack, heap, format-string, ROP/SROP, seccomp, sandbox, kernel, VM or race exploitation. Use reverse engineering first when the program behavior is still unknown."
 license: MIT
 compatibility: "Agent Skills compatible host (OpenCode, Codex CLI, Claude Code, or similar) with Python 3 and a shell; Kali/Linux preferred. Executing unknown binaries requires an isolated VM/container. Tools install on demand."
@@ -8,9 +8,9 @@ metadata:
   version: "2.0"
 ---
 
-# ctf-pwn
+# pwn
 
-Read the [shared contract](../ctf-common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
+Read the [shared contract](../common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
 
 ## Triage from evidence
 
@@ -27,7 +27,7 @@ Inspect ELF architecture, interpreter, imports, relocations, `checksec`, supplie
 
 ## Execute cheaply
 
-Use gdb/pwndbg and pwntools when available; fall back to `readelf`/`objdump`, struct packing and a small protocol client. `../scripts/pwn_payloads.py` generates payload bytes without connecting or executing a binary. `ctf-pwn/scripts/` contains reviewed templates; derive every offset and address.
+Use gdb/pwndbg and pwntools when available; fall back to `readelf`/`objdump`, struct packing and a small protocol client. `../common/scripts/pwn_payloads.py` generates payload bytes without connecting or executing a binary. `pwn/scripts/` contains reviewed templates; derive every offset and address.
 
 Budget brute force, heap grooming and race attempts. Modern glibc removed hooks; pointer mangling, safe-linking, CET/shadow stacks and allocator versions require runtime validation. Prefer a leak/primitive that is stable across the supplied runtime over a fragile one-gadget chain.
 

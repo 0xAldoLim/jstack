@@ -40,7 +40,7 @@ PentestGPT contributes durable task state and progress evaluation. CTFusion cont
 
 ### AgentLSD and CTF-ABACUS
 
-AgentLSD's five trap families (goal hijack, false authority, false validation, exploration bait, time sink) are the basis of [ctf-common/references/adversarial-content.md](../ctf-common/references/adversarial-content.md). The scanner and ledger are advisory safeguards, not a claim of immunity. CTF-ABACUS's provenance distinction prevents a README value, recalled value or unsupported claim from being reported as demonstrated exploitation.
+AgentLSD's five trap families (goal hijack, false authority, false validation, exploration bait, time sink) are the basis of [common/references/adversarial-content.md](../references/adversarial-content.md). The scanner and ledger are advisory safeguards, not a claim of immunity. CTF-ABACUS's provenance distinction prevents a README value, recalled value or unsupported claim from being reported as demonstrated exploitation.
 
 ### Arditi et al.
 
@@ -56,11 +56,11 @@ HackSynth's planner/summarizer split reinforces the value of reducing tool feedb
 
 ### ljagiello/ctf-skills
 
-`a16e19a` differs from the previously integrated `e79be292` only in `evals/package.json` and `evals/package-lock.json`. No skill taxonomy or reference content changed. The upstream `ctf-misc/audio.md` and `ctf-pwn/pwnable-tw/` tree were reviewed; their primitives are already covered by local references and importing 12k lines of challenge-specific writeups would add cost without a clear capability gain. `ctf-similar-search` remains rejected: it requires an external API key and retrieves exact writeups, which conflicts with live-solve discipline.
+`a16e19a` differs from the previously integrated `e79be292` only in `evals/package.json` and `evals/package-lock.json`. No skill taxonomy or reference content changed. The upstream `misc/audio.md` and `pwn/pwnable-tw/` tree were reviewed; their primitives are already covered by local references and importing 12k lines of challenge-specific writeups would add cost without a clear capability gain. `ctf-similar-search` remains rejected: it requires an external API key and retrieves exact writeups, which conflicts with live-solve discipline.
 
 ## Method notes
 
 - Repository HEADs were fetched with `git ls-remote` and cloned; code and prompts were inspected, not only READMEs.
 - Papers were read at abstract/HTML level. Claims about their experiments are reported as the authors' findings, not independently reproduced here.
-- No upstream prompt, trap implementation or exploit code was copied into this repository. Imported MIT material retains its notice in [docs/UPSTREAM_SKILLS.md](UPSTREAM_SKILLS.md) and the [NOTICE](../NOTICE.md).
+- No upstream prompt, trap implementation or exploit code was copied into this repository. Imported MIT material retains its notice in [docs/UPSTREAM_SKILLS.md](UPSTREAM_SKILLS.md) and the [NOTICE](../../../NOTICE.md).
 - No model benchmark was run, so no solve-rate, token or elapsed-time improvement is claimed.

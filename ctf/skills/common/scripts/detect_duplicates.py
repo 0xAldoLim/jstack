@@ -13,7 +13,7 @@ from learning_lib import find_duplicate, iter_learning_records, load_record, val
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("record", type=Path)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     args = parser.parse_args()
     record = load_record(args.record)
     errors = validate_record(record)

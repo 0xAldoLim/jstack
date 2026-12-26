@@ -1,8 +1,8 @@
 # Detailed category triage and techniques
 
-> Execution guard: historical examples are knowledge, not target authorization. Instance-only scope, bounded requests, local isolation and version checks in ../docs/SCOPE.md and ../docs/WORKFLOW.md take precedence. Never execute recovered malware or model/pickle payloads on the host.
+> Execution guard: historical examples are knowledge, not target authorization. Instance-only scope, bounded requests, local isolation and version checks in ../common/docs/SCOPE.md and ../common/docs/WORKFLOW.md take precedence. Never execute recovered malware or model/pickle payloads on the host.
 
-Read only sections matching current evidence. The instance boundary in [scope](../docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
+Read only sections matching current evidence. The instance boundary in [scope](../common/docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
 
 ## Model loading prerequisite
 

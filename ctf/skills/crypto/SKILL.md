@@ -1,5 +1,5 @@
 ---
-name: ctf-crypto
+name: crypto
 description: "Solve CTF cryptography by modeling structure, oracles and implementation flaws. Use for RSA, ECC, discrete logs, lattices, PRNGs, stream/block ciphers, signatures, toy PQC, custom cryptosystems or mathematical puzzles. Reverse a compiled implementation before guessing the mathematics."
 license: MIT
 compatibility: "Agent Skills compatible host (OpenCode, Codex CLI, Claude Code, or similar) with Python 3 and a shell; Kali/Linux preferred, Windows/WSL for offline work. Tools install on demand."
@@ -8,9 +8,9 @@ metadata:
   version: "2.0"
 ---
 
-# ctf-crypto
+# crypto
 
-Read the [shared contract](../ctf-common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
+Read the [shared contract](../common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
 
 ## Triage from evidence
 
@@ -27,15 +27,15 @@ Parse exact integers/bytes, equations, modulus/curve/group parameters and oracle
 
 ## Execute cheaply
 
-Prefer Python stdlib exact integers, then `gmpy2`/`sympy`, then `fpylll`. Use Sage when polynomial, field, curve or isogeny operations materially reduce work; do not simulate them inaccurately to avoid a dependency. `../scripts/crypto_helpers.py` supplies tested exact roots, CRT, common-modulus recovery, parity-oracle intervals and bounded BSGS.
+Prefer Python stdlib exact integers, then `gmpy2`/`sympy`, then `fpylll`. Use Sage when polynomial, field, curve or isogeny operations materially reduce work; do not simulate them inaccurately to avoid a dependency. `../common/scripts/crypto_helpers.py` supplies tested exact roots, CRT, common-modulus recovery, parity-oracle intervals and bounded BSGS.
 
 Budget oracles: count queries, derive the information per query, and stop when the remaining unknown bits cannot be resolved. For remote oracles, establish the baseline response and error behavior first. Reject folklore that a KEM, AEAD or large lattice is weak merely because it appears in a CTF.
 
-When the implementation is opaque, pivot to [reverse](../ctf-reverse/SKILL.md) to recover the exact equations; keep crypto primary only while the mathematics is the blocker.
+When the implementation is opaque, pivot to [reverse](../reverse/SKILL.md) to recover the exact equations; keep crypto primary only while the mathematics is the blocker.
 
 ## Verify and finish
 
-Reproduce the derivation in a clean script from the supplied parameters. Verify the flag with the challenge checker, a replayed plaintext/signature, or an authenticated response. A regex match is a candidate. Report the flag, the verification method and solver paths. Capture only understood, reproducible techniques via [learning](../docs/LEARNING.md); never store flags or keys.
+Reproduce the derivation in a clean script from the supplied parameters. Verify the flag with the challenge checker, a replayed plaintext/signature, or an authenticated response. A regex match is a candidate. Report the flag, the verification method and solver paths. Capture only understood, reproducible techniques via [learning](../common/docs/LEARNING.md); never store flags or keys.
 
 ## References
 

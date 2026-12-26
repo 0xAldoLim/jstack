@@ -1,5 +1,5 @@
 ---
-name: ctf-ai-ml
+name: ai-ml
 description: "Solve CTF model, gradient, adversarial-input, tokenizer, prompt-injection, RAG, tool-output and agent-security challenges. Use when an ML or agent trust boundary is the blocker; pivot to web, reverse, crypto or misc when its underlying primitive dominates."
 license: MIT
 compatibility: "Agent Skills compatible host (OpenCode, Codex CLI, Claude Code, or similar) with Python 3; heavy ML frameworks install only on demand in the explicit heavy tier."
@@ -8,9 +8,9 @@ metadata:
   version: "2.0"
 ---
 
-# ctf-ai-ml
+# ai-ml
 
-Read the [shared contract](../ctf-common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
+Read the [shared contract](../common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
 
 ## Triage from evidence
 

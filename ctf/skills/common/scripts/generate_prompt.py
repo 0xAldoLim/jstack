@@ -21,7 +21,7 @@ def main() -> int:
         category = classify(collect_facts(args.description, args.workspace, args.remote))["primary_category"]
     template = Path(__file__).resolve().parents[1] / "prompts" / f"{category}.md"
     if not template.is_file():
-        template = Path(__file__).resolve().parents[1] / "prompts" / "solve-challenge.md"
+        template = Path(__file__).resolve().parents[1] / "prompts" / "slopctf.md"
     text = template.read_text(encoding="utf-8")
     print(text.replace("{{WORKSPACE}}", str(args.workspace.resolve())).replace("{{DESCRIPTION}}", args.description).replace("{{REMOTE}}", args.remote or "none"))
     return 0

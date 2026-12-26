@@ -8,9 +8,9 @@ import re
 from pathlib import Path
 from typing import Any
 
-MAJOR = {"ctf-ai-ml", "ctf-crypto", "ctf-forensics", "ctf-malware", "ctf-misc", "ctf-osint", "ctf-pwn", "ctf-reverse", "ctf-web"}
-SUPPORT = {"ctf-common"}
-USER_FACING_SUPPORT = {"solve-challenge", "ctf-writeup"}
+MAJOR = {"ai-ml", "crypto", "forensics", "malware", "misc", "osint", "pwn", "reverse", "web"}
+SUPPORT = {"common"}
+USER_FACING_SUPPORT = {"slopctf"}
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 CLAUDE_ONLY = {"$ARGUMENTS": "argument substitution is host-specific", "!`": "dynamic shell injection is host-specific", "${CLAUDE_": "CLAUDE_* variables are host-specific"}
@@ -119,7 +119,7 @@ def validate(root: Path) -> list[str]:
             if not metadata.get("license"):
                 errors.append(f"{name}: missing license")
         if name in MAJOR:
-            for requirement in ("../ctf-common/SKILL.md", "INDEX.md", "## Triage from evidence", "## Verify and finish"):
+            for requirement in ("../common/SKILL.md", "INDEX.md", "## Triage from evidence", "## Verify and finish"):
                 if requirement not in body:
                     errors.append(f"{name}: missing execution contract {requirement!r}")
             index = path.parent / "INDEX.md"
@@ -141,15 +141,15 @@ def validate(root: Path) -> list[str]:
                     errors.append(f"{name}: default_prompt must explicitly mention ${name}")
                 if "allow_implicit_invocation: true" not in agent_text:
                     errors.append(f"{name}: implicit invocation policy is not enabled")
-        if name == "ctf-common":
+        if name == "common":
             agent = path.parent / "agents" / "openai.yaml"
             if not agent.is_file():
-                errors.append("ctf-common: missing agents/openai.yaml")
-        if name == "solve-challenge" and "ctf-common/SKILL.md" not in body:
-            errors.append("solve-challenge: must route through ctf-common")
+                errors.append("common: missing agents/openai.yaml")
+        if name == "slopctf" and "common/SKILL.md" not in body:
+            errors.append("slopctf: must route through common")
     missing = MAJOR - seen.keys()
     errors.extend(f"missing required category skill: {name}" for name in sorted(missing))
-    for required in ("solve-challenge", "ctf-common"):
+    for required in ("slopctf", "common"):
         if required not in seen:
             errors.append(f"missing required skill: {required}")
     errors.extend(validate_links(root))
@@ -158,7 +158,7 @@ def validate(root: Path) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     args = parser.parse_args()
     errors = validate(args.root.resolve())
     if errors:

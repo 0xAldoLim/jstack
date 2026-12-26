@@ -24,7 +24,7 @@ from learning_lib import (
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("record", type=Path)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--auto", action="store_true", help="append only when every acceptance gate passes")
     parser.add_argument("--dry-run", action="store_true", help="classify without writing records, references or ledgers")
     args = parser.parse_args()
@@ -41,7 +41,7 @@ def main() -> int:
     area = decision if decision in {"accepted", "rejected"} else "inbox"
     import hashlib
     suffix = hashlib.sha256(json.dumps(record.get('variant_dimensions', {}), sort_keys=True).encode()).hexdigest()[:8]
-    destination = root / "knowledge" / area / f"{record['date_added']}-{slugify(record['title'])}-{suffix}.json"
+    destination = root / "common/knowledge" / area / f"{record['date_added']}-{slugify(record['title'])}-{suffix}.json"
     if args.dry_run:
         print(json.dumps({'status': decision, 'dry_run': True, 'reasons': reasons, 'duplicate': duplicate.as_dict()}, indent=2))
         return 0

@@ -3,7 +3,7 @@ from pathlib import Path
 from rebuild_indexes import CATEGORY_ROUTES, build_index
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "skills"
 
 
 def test_indexes_are_deterministic_and_current() -> None:
@@ -13,4 +13,4 @@ def test_indexes_are_deterministic_and_current() -> None:
 
 
 def test_web_index_exposes_curated_learning() -> None:
-    assert "[LEARNED.md](LEARNED.md)" in (ROOT / "ctf-web" / "INDEX.md").read_text(encoding="utf-8")
+    assert "[LEARNED.md](LEARNED.md)" in (ROOT / "web" / "INDEX.md").read_text(encoding="utf-8")

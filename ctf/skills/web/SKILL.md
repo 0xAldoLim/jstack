@@ -1,5 +1,5 @@
 ---
-name: ctf-web
+name: web
 description: "Solve CTF HTTP applications, APIs, browser and authentication bugs. Use for SQLi, XSS, SSTI, SSRF, XXE, deserialization, prototype pollution, JWT/OAuth, request smuggling, cache/race bugs, GraphQL, cloud boundaries or multi-stage web chains. Pivot to crypto/reverse when that is the blocker."
 license: MIT
 compatibility: "Agent Skills compatible host (OpenCode, Codex CLI, Claude Code, or similar) with Python 3 and a shell; Kali/Linux preferred. Remote work requires the operator-assigned instance. Tools install on demand."
@@ -8,9 +8,9 @@ metadata:
   version: "2.0"
 ---
 
-# ctf-web
+# web
 
-Read the [shared contract](../ctf-common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
+Read the [shared contract](../common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
 
 ## Triage from evidence
 
@@ -18,7 +18,7 @@ Map source routes, serializers, auth checks, bot behavior and dependencies befor
 
 | Evidence | Cheapest discriminator | Reference |
 |---|---|---|
-| Generic 404, proxy failure, NXDOMAIN or timeout | Compare supplied URL and a known source route; at most three health checks | [Instance health](../docs/INSTANCE_HEALTH.md) |
+| Generic 404, proxy failure, NXDOMAIN or timeout | Compare supplied URL and a known source route; at most three health checks | [Instance health](../common/docs/INSTANCE_HEALTH.md) |
 | Query interpolation, ORM operators, boolean/time differences | One local boolean pair or source trace; distinguish data binding from syntax | [SQL](sql-injection.md), [server quirks](server-side-advanced-4.md) |
 | Template, upload, XML, SSRF, traversal or pickle | Identify sink, parser/version and reachability; prove one read or evaluation | [Server](server-side.md), [deserialization](server-side-deser.md) |
 | Admin bot, CSP, DOM or postMessage | Reproduce browser context/origin and user gesture locally | [Browser](client-side-advanced.md), [modern cases](modern-playbook.md) |

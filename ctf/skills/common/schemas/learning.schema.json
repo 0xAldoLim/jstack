@@ -32,15 +32,15 @@
     },
     "category": {
       "enum": [
-        "ctf-ai-ml",
-        "ctf-crypto",
-        "ctf-forensics",
-        "ctf-malware",
-        "ctf-misc",
-        "ctf-osint",
-        "ctf-pwn",
-        "ctf-reverse",
-        "ctf-web"
+        "ai-ml",
+        "crypto",
+        "forensics",
+        "malware",
+        "misc",
+        "osint",
+        "pwn",
+        "reverse",
+        "web"
       ]
     },
     "subcategories": {

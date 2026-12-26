@@ -1,8 +1,8 @@
 # Personal verified challenge learnings
 
-> Execution guard: historical examples are knowledge, not target authorization. Instance-only scope, bounded requests, local isolation and version checks in ../docs/SCOPE.md and ../docs/WORKFLOW.md take precedence. Never execute recovered malware or model/pickle payloads on the host.
+> Execution guard: historical examples are knowledge, not target authorization. Instance-only scope, bounded requests, local isolation and version checks in ../common/docs/SCOPE.md and ../common/docs/WORKFLOW.md take precedence. Never execute recovered malware or model/pickle payloads on the host.
 
-Read only sections matching current evidence. The instance boundary in [scope](../docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
+Read only sections matching current evidence. The instance boundary in [scope](../common/docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
 
 ## Local Learnings Appended 2026-04-23
 
@@ -30,7 +30,7 @@ Read only sections matching current evidence. The instance boundary in [scope](.
 - **ERC20 transfer selector decoding:** In blockchain forensics CTFs, calldata starting with `0xa9059cbb` is `transfer(address,uint256)`. Next 32 bytes are the recipient address (right-padded), next 32 bytes are the amount. Common amounts encoded as hex: `0x2b5e3af16b1880000` = 50 ETH, `0x0de0b6b3a7640000` = 1 ETH, `0x8ac7230489e80000` = 10 ETH. Use the recipient as the attacker address and concatenate with other recovered fragments for the flag.
 - **Decimal-to-hex-to-ASCII clue chain:** When server logs contain unusual large decimal numbers (`process_9042_anomaly: 26852480951005303`), convert via `hex(N)` then `bytes.fromhex` — the result is often readable ASCII fragments (`5f66306c6c3077` → `_f0ll0w`). Apply to every numeric log field; chained fragments concatenate into the flag suffix. BSON/JSON `meta_integrity` fields with base64 → hex → ASCII follow the same pattern.
 - **Hex-encoded address concatenation flag pattern:** Blockchain CTF flags often follow `FLAG{0x<address>_<word1>_<word2>_<word3>}` where each word came from a different log field decoded individually. Collect all decoded fragments first, then assemble with the recovered address as prefix.
-- **"Old secret in .backup folder" hint:** When source-code snippets reference legacy/old secret storage (e.g., `keys/.backup/`), this is the JWT `kid` traversal target — see also ctf-web JWT `kid` techniques. Decoded help cookies (`recipe_hint`, `algo_hint` base64) often point to the relevant `/admin-recipe` or `/debug/info` endpoint in the same challenge.
+- **"Old secret in .backup folder" hint:** When source-code snippets reference legacy/old secret storage (e.g., `keys/.backup/`), this is the JWT `kid` traversal target — see also web JWT `kid` techniques. Decoded help cookies (`recipe_hint`, `algo_hint` base64) often point to the relevant `/admin-recipe` or `/debug/info` endpoint in the same challenge.
 
 ## Local Learnings Appended 2026-05-08
 

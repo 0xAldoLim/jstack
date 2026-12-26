@@ -66,13 +66,17 @@
       "path": "ctf-ai-ml/modern-playbook.md",
       "protected_original_byte_length": 5403,
       "sha256": "c6c61e6c9a7588ebb6b214db423af7a363c0780349fa19f95263be9da3502488",
-      "protected_prefix_sha256": "c6c61e6c9a7588ebb6b214db423af7a363c0780349fa19f95263be9da3502488"
+      "protected_prefix_sha256": "c6c61e6c9a7588ebb6b214db423af7a363c0780349fa19f95263be9da3502488",
+      "renamed_byte_length": 5406,
+      "renamed_prefix_sha256": "0431348ac1240f29fa23176065355be68faff1bb9f03ebe88bd3b673afd74202"
     },
     {
       "path": "ctf-ai-ml/triage-reference.md",
       "protected_original_byte_length": 6716,
       "sha256": "6fd36507fdd0f09950e8169bfdcb1298053780df16697185355475aaac714a89",
-      "protected_prefix_sha256": "6fd36507fdd0f09950e8169bfdcb1298053780df16697185355475aaac714a89"
+      "protected_prefix_sha256": "6fd36507fdd0f09950e8169bfdcb1298053780df16697185355475aaac714a89",
+      "renamed_byte_length": 6737,
+      "renamed_prefix_sha256": "81714fc69d51e557d3bfe3a8a81f13f8b475375a4b0f59cda096378914a389b0"
     },
     {
       "path": "ctf-crypto/advanced-math.md",
@@ -126,7 +130,9 @@
       "path": "ctf-crypto/modern-ciphers-2.md",
       "protected_original_byte_length": 29470,
       "sha256": "5094d470951f20350a5fb00352c478eb2d55084f45bd52b39679f3beaede5cc8",
-      "protected_prefix_sha256": "5094d470951f20350a5fb00352c478eb2d55084f45bd52b39679f3beaede5cc8"
+      "protected_prefix_sha256": "5094d470951f20350a5fb00352c478eb2d55084f45bd52b39679f3beaede5cc8",
+      "renamed_byte_length": 29462,
+      "renamed_prefix_sha256": "6be18d20a5c3d9f815374746ee08fd8fd21df7d5d07f44ae808a690a6e793384"
     },
     {
       "path": "ctf-crypto/modern-ciphers-3.md",
@@ -150,13 +156,17 @@
       "path": "ctf-crypto/modern-playbook.md",
       "protected_original_byte_length": 7184,
       "sha256": "77786d7773425a57ac63c3d1403323ac4d5d5bbf89d24be09d2d7c35b22fb6ff",
-      "protected_prefix_sha256": "77786d7773425a57ac63c3d1403323ac4d5d5bbf89d24be09d2d7c35b22fb6ff"
+      "protected_prefix_sha256": "77786d7773425a57ac63c3d1403323ac4d5d5bbf89d24be09d2d7c35b22fb6ff",
+      "renamed_byte_length": 7187,
+      "renamed_prefix_sha256": "641f4f724deec4ec4ac748cad9658408cf339fe0cd1b07985fbf8b76d78d3c11"
     },
     {
       "path": "ctf-crypto/personal-learnings.md",
       "protected_original_byte_length": 2662,
       "sha256": "6199054e512cb36767b828028c51e0d8664acd60a903ef8dfa7865fb78ce971c",
-      "protected_prefix_sha256": "6199054e512cb36767b828028c51e0d8664acd60a903ef8dfa7865fb78ce971c"
+      "protected_prefix_sha256": "6199054e512cb36767b828028c51e0d8664acd60a903ef8dfa7865fb78ce971c",
+      "renamed_byte_length": 2683,
+      "renamed_prefix_sha256": "e89540cfee49614fa5c553146a6591c7464f4a105cb91e837ca0480892054052"
     },
     {
       "path": "ctf-crypto/post-quantum.md",
@@ -198,7 +208,9 @@
       "path": "ctf-crypto/triage-reference.md",
       "protected_original_byte_length": 31053,
       "sha256": "7396abfe71fb23a1a300e04bfd2153302b4deace726dc573f0ca1afbe6ac4190",
-      "protected_prefix_sha256": "7396abfe71fb23a1a300e04bfd2153302b4deace726dc573f0ca1afbe6ac4190"
+      "protected_prefix_sha256": "7396abfe71fb23a1a300e04bfd2153302b4deace726dc573f0ca1afbe6ac4190",
+      "renamed_byte_length": 31074,
+      "renamed_prefix_sha256": "d473c23dadcdbab702b0dd66bc550747f96453b0286951c37a9eef87b1db3387"
     },
     {
       "path": "ctf-crypto/upstream-2026.md",
@@ -246,7 +258,9 @@
       "path": "ctf-forensics/modern-playbook.md",
       "protected_original_byte_length": 5829,
       "sha256": "430fdb3096c51d38ef65e9e5e7b727a566b3269c9658e6c75f494bcf15d50f00",
-      "protected_prefix_sha256": "430fdb3096c51d38ef65e9e5e7b727a566b3269c9658e6c75f494bcf15d50f00"
+      "protected_prefix_sha256": "430fdb3096c51d38ef65e9e5e7b727a566b3269c9658e6c75f494bcf15d50f00",
+      "renamed_byte_length": 5832,
+      "renamed_prefix_sha256": "9f01de8cad929c0434bf62c3c1c055f809d40e70091e953fd12be10721fc13b8"
     },
     {
       "path": "ctf-forensics/network-advanced.md",
@@ -270,7 +284,9 @@
       "path": "ctf-forensics/personal-learnings.md",
       "protected_original_byte_length": 13383,
       "sha256": "2df447ba3bff405423d8d7c41c4f83ef351a9cab3a113b02d7556ba166e8d535",
-      "protected_prefix_sha256": "2df447ba3bff405423d8d7c41c4f83ef351a9cab3a113b02d7556ba166e8d535"
+      "protected_prefix_sha256": "2df447ba3bff405423d8d7c41c4f83ef351a9cab3a113b02d7556ba166e8d535",
+      "renamed_byte_length": 13404,
+      "renamed_prefix_sha256": "e4fa2b7ca3641a5e8c0e121c1247e85a424b9731cfffdc11956abf6c5d355ce6"
     },
     {
       "path": "ctf-forensics/signals-and-hardware.md",
@@ -306,7 +322,9 @@
       "path": "ctf-forensics/triage-reference.md",
       "protected_original_byte_length": 30429,
       "sha256": "1882d9e8bf00f10733827975021c5f301930111315602ebfbb5f60060cc05c2b",
-      "protected_prefix_sha256": "1882d9e8bf00f10733827975021c5f301930111315602ebfbb5f60060cc05c2b"
+      "protected_prefix_sha256": "1882d9e8bf00f10733827975021c5f301930111315602ebfbb5f60060cc05c2b",
+      "renamed_byte_length": 30450,
+      "renamed_prefix_sha256": "32ea1628e5e7a5ca02c49371837b361b087a6d5638a710c0f1fbb0d416f2f1d2"
     },
     {
       "path": "ctf-forensics/windows.md",
@@ -324,7 +342,9 @@
       "path": "ctf-malware/modern-playbook.md",
       "protected_original_byte_length": 5236,
       "sha256": "a520001e5215f36d450aefc11e16b04e7ea3d65376d7fcab74cae91df383378a",
-      "protected_prefix_sha256": "a520001e5215f36d450aefc11e16b04e7ea3d65376d7fcab74cae91df383378a"
+      "protected_prefix_sha256": "a520001e5215f36d450aefc11e16b04e7ea3d65376d7fcab74cae91df383378a",
+      "renamed_byte_length": 5239,
+      "renamed_prefix_sha256": "2730fdb49cb5f07d103648dcad98ab2b85bd5d1db50dac274efd8328ae6b2c85"
     },
     {
       "path": "ctf-malware/pe-and-dotnet.md",
@@ -336,13 +356,17 @@
       "path": "ctf-malware/scripts-and-obfuscation.md",
       "protected_original_byte_length": 15778,
       "sha256": "d70cad7d3a5c0b41daff407b131a309235323526f5ff74afe5e640a8e8c9a434",
-      "protected_prefix_sha256": "d70cad7d3a5c0b41daff407b131a309235323526f5ff74afe5e640a8e8c9a434"
+      "protected_prefix_sha256": "d70cad7d3a5c0b41daff407b131a309235323526f5ff74afe5e640a8e8c9a434",
+      "renamed_byte_length": 15770,
+      "renamed_prefix_sha256": "b322c9dbdde173b70eee07c8f482b2940ffc8ff4131948daac20a75629577dd5"
     },
     {
       "path": "ctf-malware/triage-reference.md",
       "protected_original_byte_length": 6013,
       "sha256": "59e6b99d5fee8d8dcc13de836127f5bb98ac1a4ee90f449f8b4cab44e5531c51",
-      "protected_prefix_sha256": "59e6b99d5fee8d8dcc13de836127f5bb98ac1a4ee90f449f8b4cab44e5531c51"
+      "protected_prefix_sha256": "59e6b99d5fee8d8dcc13de836127f5bb98ac1a4ee90f449f8b4cab44e5531c51",
+      "renamed_byte_length": 6034,
+      "renamed_prefix_sha256": "b7d15472af7164445a242bd59abe182c6a3dd0174808b264d46d5994d750208a"
     },
     {
       "path": "ctf-misc/bashjails.md",
@@ -390,7 +414,9 @@
       "path": "ctf-misc/games-and-vms-4.md",
       "protected_original_byte_length": 11466,
       "sha256": "290523ba755d0440bed56095c361b279ccdc221ee8844c18f154962cc07581b0",
-      "protected_prefix_sha256": "290523ba755d0440bed56095c361b279ccdc221ee8844c18f154962cc07581b0"
+      "protected_prefix_sha256": "290523ba755d0440bed56095c361b279ccdc221ee8844c18f154962cc07581b0",
+      "renamed_byte_length": 11462,
+      "renamed_prefix_sha256": "095e218257979f61cb0099118bc7d28614d78bdf996d6c60946b4cecce02cce9"
     },
     {
       "path": "ctf-misc/games-and-vms.md",
@@ -408,13 +434,17 @@
       "path": "ctf-misc/modern-playbook.md",
       "protected_original_byte_length": 6134,
       "sha256": "6477da7261a7035a00486fc450e758f47de95b4b22c39d74d859ab0dabc0cb76",
-      "protected_prefix_sha256": "6477da7261a7035a00486fc450e758f47de95b4b22c39d74d859ab0dabc0cb76"
+      "protected_prefix_sha256": "6477da7261a7035a00486fc450e758f47de95b4b22c39d74d859ab0dabc0cb76",
+      "renamed_byte_length": 6137,
+      "renamed_prefix_sha256": "753b9886d2cf96643adacd28f249762b52ea3fa78081454489e670265be592d5"
     },
     {
       "path": "ctf-misc/personal-learnings.md",
       "protected_original_byte_length": 5891,
       "sha256": "8fca003e6718ef7cdd40ad57c54d54c3f403071517dfedcf7c281cde1c63e7c2",
-      "protected_prefix_sha256": "8fca003e6718ef7cdd40ad57c54d54c3f403071517dfedcf7c281cde1c63e7c2"
+      "protected_prefix_sha256": "8fca003e6718ef7cdd40ad57c54d54c3f403071517dfedcf7c281cde1c63e7c2",
+      "renamed_byte_length": 5908,
+      "renamed_prefix_sha256": "eacbb917aea223b5869ce3a565e7069a9f1c05258d7d384f4c91cce0b2b5b364"
     },
     {
       "path": "ctf-misc/pyjails.md",
@@ -432,7 +462,9 @@
       "path": "ctf-misc/triage-reference.md",
       "protected_original_byte_length": 22010,
       "sha256": "2df6858d9f00b82b172a7550e64b236b9ab26567d403d41fe8038846c82ca7c7",
-      "protected_prefix_sha256": "2df6858d9f00b82b172a7550e64b236b9ab26567d403d41fe8038846c82ca7c7"
+      "protected_prefix_sha256": "2df6858d9f00b82b172a7550e64b236b9ab26567d403d41fe8038846c82ca7c7",
+      "renamed_byte_length": 22030,
+      "renamed_prefix_sha256": "a68b0c1209e2e0ec549a8fa9732b9ccbdc3f13b3483fc6aa44c6cd7aaf8e9218"
     },
     {
       "path": "ctf-misc/upstream-2026.md",
@@ -450,7 +482,9 @@
       "path": "ctf-osint/modern-playbook.md",
       "protected_original_byte_length": 5939,
       "sha256": "3ae5462994de1e21910f9c953dc7927c7507e4824dcdc0a638504b6862578a0c",
-      "protected_prefix_sha256": "3ae5462994de1e21910f9c953dc7927c7507e4824dcdc0a638504b6862578a0c"
+      "protected_prefix_sha256": "3ae5462994de1e21910f9c953dc7927c7507e4824dcdc0a638504b6862578a0c",
+      "renamed_byte_length": 5942,
+      "renamed_prefix_sha256": "c38ecfcc2ab77fc5ebb5e8603162d33bf1293da318dfa9eb2a8fbc889ea13da1"
     },
     {
       "path": "ctf-osint/social-media.md",
@@ -462,7 +496,9 @@
       "path": "ctf-osint/triage-reference.md",
       "protected_original_byte_length": 7403,
       "sha256": "b321467e852710fa621ec2aebd597e0328f8efa61d1113cf500eb0f561c70923",
-      "protected_prefix_sha256": "b321467e852710fa621ec2aebd597e0328f8efa61d1113cf500eb0f561c70923"
+      "protected_prefix_sha256": "b321467e852710fa621ec2aebd597e0328f8efa61d1113cf500eb0f561c70923",
+      "renamed_byte_length": 7424,
+      "renamed_prefix_sha256": "d44e6d10500296f599b7d558ed8fd0c7246e9a46710b09c5300d14de686415a4"
     },
     {
       "path": "ctf-osint/web-and-dns.md",
@@ -558,7 +594,9 @@
       "path": "ctf-pwn/modern-playbook.md",
       "protected_original_byte_length": 6231,
       "sha256": "861f1ba67b744eedff09cb5c58798b7dd12f21d5b0d7778a3c115b820b1f5d49",
-      "protected_prefix_sha256": "861f1ba67b744eedff09cb5c58798b7dd12f21d5b0d7778a3c115b820b1f5d49"
+      "protected_prefix_sha256": "861f1ba67b744eedff09cb5c58798b7dd12f21d5b0d7778a3c115b820b1f5d49",
+      "renamed_byte_length": 6234,
+      "renamed_prefix_sha256": "9da6a2cffdbb546a08080da0e133a0a1a7308f4ab84526554016f49f368378b0"
     },
     {
       "path": "ctf-pwn/overflow-basics.md",
@@ -570,7 +608,9 @@
       "path": "ctf-pwn/personal-learnings.md",
       "protected_original_byte_length": 1247,
       "sha256": "ecfaea63783cd3c393c13e61c951181d113b79d346851e1220b835dc02bd19b4",
-      "protected_prefix_sha256": "ecfaea63783cd3c393c13e61c951181d113b79d346851e1220b835dc02bd19b4"
+      "protected_prefix_sha256": "ecfaea63783cd3c393c13e61c951181d113b79d346851e1220b835dc02bd19b4",
+      "renamed_byte_length": 1268,
+      "renamed_prefix_sha256": "9f6d7498964f659a8026fae335f428f0f4e9d579df7d9b01e5e9f8bcc0d6d106"
     },
     {
       "path": "ctf-pwn/rop-advanced.md",
@@ -588,13 +628,17 @@
       "path": "ctf-pwn/sandbox-escape.md",
       "protected_original_byte_length": 15428,
       "sha256": "ac0f98f63ef9c9f736f219a59f28a54ace9d605c73bde43f6750cda0c7f6dcfd",
-      "protected_prefix_sha256": "ac0f98f63ef9c9f736f219a59f28a54ace9d605c73bde43f6750cda0c7f6dcfd"
+      "protected_prefix_sha256": "ac0f98f63ef9c9f736f219a59f28a54ace9d605c73bde43f6750cda0c7f6dcfd",
+      "renamed_byte_length": 15420,
+      "renamed_prefix_sha256": "af5497786dc8b49d0b35f0754e1f9010f1b54fb5673fafbade93a2d6e91d24db"
     },
     {
       "path": "ctf-pwn/triage-reference.md",
       "protected_original_byte_length": 9896,
       "sha256": "ef28086d1f3d9e8de30c306c52f19cf78d08144b19cb75b1a81b4d56a334d1a0",
-      "protected_prefix_sha256": "ef28086d1f3d9e8de30c306c52f19cf78d08144b19cb75b1a81b4d56a334d1a0"
+      "protected_prefix_sha256": "ef28086d1f3d9e8de30c306c52f19cf78d08144b19cb75b1a81b4d56a334d1a0",
+      "renamed_byte_length": 9917,
+      "renamed_prefix_sha256": "520a57551bcfa7cf3b62bee26b010e90e5db2fa2327cdaa0e953a175e8b0ae8a"
     },
     {
       "path": "ctf-pwn/upstream-2026.md",
@@ -618,7 +662,9 @@
       "path": "ctf-reverse/field-notes.md",
       "protected_original_byte_length": 32679,
       "sha256": "6730e90e1b875bf70a8e5d6760dded192d743485fefefa3a654365e7454202c3",
-      "protected_prefix_sha256": "6730e90e1b875bf70a8e5d6760dded192d743485fefefa3a654365e7454202c3"
+      "protected_prefix_sha256": "6730e90e1b875bf70a8e5d6760dded192d743485fefefa3a654365e7454202c3",
+      "renamed_byte_length": 32675,
+      "renamed_prefix_sha256": "80634cd3d38447068a6e839146f201d09b6741370c19edb4493a8f5daa6c6bb3"
     },
     {
       "path": "ctf-reverse/languages-compiled.md",
@@ -642,13 +688,17 @@
       "path": "ctf-reverse/modern-playbook.md",
       "protected_original_byte_length": 7596,
       "sha256": "c0b38642668ab8879feec9954a8e207438d08454f4b5a59f64cca038efaac287",
-      "protected_prefix_sha256": "c0b38642668ab8879feec9954a8e207438d08454f4b5a59f64cca038efaac287"
+      "protected_prefix_sha256": "c0b38642668ab8879feec9954a8e207438d08454f4b5a59f64cca038efaac287",
+      "renamed_byte_length": 7599,
+      "renamed_prefix_sha256": "3cb8f6e785676d772e3b131db75afc4aa83c3bd3b6a9bf1d6a09dd4c727ab938"
     },
     {
       "path": "ctf-reverse/patterns-ctf-2.md",
       "protected_original_byte_length": 19255,
       "sha256": "91cd9bc9ffed3d9733cd22888a65424c2bef74f1bc36a0df3b9d84d7f3f93aec",
-      "protected_prefix_sha256": "91cd9bc9ffed3d9733cd22888a65424c2bef74f1bc36a0df3b9d84d7f3f93aec"
+      "protected_prefix_sha256": "91cd9bc9ffed3d9733cd22888a65424c2bef74f1bc36a0df3b9d84d7f3f93aec",
+      "renamed_byte_length": 19247,
+      "renamed_prefix_sha256": "e34f0b641e8b60bc399a684590291142b8d697d7a1e223a58e8f34c10c2374fc"
     },
     {
       "path": "ctf-reverse/patterns-ctf-3.md",
@@ -678,7 +728,9 @@
       "path": "ctf-reverse/personal-learnings.md",
       "protected_original_byte_length": 3888,
       "sha256": "6bda1f019316ffb9872475dcbc72218e6820ff379355b2319714d93a24d49ff9",
-      "protected_prefix_sha256": "6bda1f019316ffb9872475dcbc72218e6820ff379355b2319714d93a24d49ff9"
+      "protected_prefix_sha256": "6bda1f019316ffb9872475dcbc72218e6820ff379355b2319714d93a24d49ff9",
+      "renamed_byte_length": 3909,
+      "renamed_prefix_sha256": "d00029ceaaf078c147b5163b9981055bf8b3ad2bb77d87ee7f47762b3c4cba10"
     },
     {
       "path": "ctf-reverse/platforms-hardware.md",
@@ -726,7 +778,9 @@
       "path": "ctf-reverse/triage-reference.md",
       "protected_original_byte_length": 3747,
       "sha256": "fdb04578d4b31b2ced90fc221800bc5c03d45b7b4b12516fecc488a86eefdfc8",
-      "protected_prefix_sha256": "fdb04578d4b31b2ced90fc221800bc5c03d45b7b4b12516fecc488a86eefdfc8"
+      "protected_prefix_sha256": "fdb04578d4b31b2ced90fc221800bc5c03d45b7b4b12516fecc488a86eefdfc8",
+      "renamed_byte_length": 3768,
+      "renamed_prefix_sha256": "3f76094c45ee374d6073d2d50ee29ebd3f8800378189f4b4ade5b9a6148a4d73"
     },
     {
       "path": "ctf-reverse/unicorn-emulation.md",
@@ -750,7 +804,9 @@
       "path": "ctf-web/auth-infra.md",
       "protected_original_byte_length": 14438,
       "sha256": "e8ba4a113772dbde018323c36acf3a9c9dc7861d4f096138880d83219ed3fc9c",
-      "protected_prefix_sha256": "e8ba4a113772dbde018323c36acf3a9c9dc7861d4f096138880d83219ed3fc9c"
+      "protected_prefix_sha256": "e8ba4a113772dbde018323c36acf3a9c9dc7861d4f096138880d83219ed3fc9c",
+      "renamed_byte_length": 14430,
+      "renamed_prefix_sha256": "33c81cdcc8776940680cd25c3118f56909293b8a28c1134aaf19ca64a6b11a98"
     },
     {
       "path": "ctf-web/auth-jwt.md",
@@ -774,7 +830,9 @@
       "path": "ctf-web/cves.md",
       "protected_original_byte_length": 16014,
       "sha256": "64aeeaa1cff5c9709e159e1e2e6b1aa8ed42d557903660911eafee1131dfefa1",
-      "protected_prefix_sha256": "64aeeaa1cff5c9709e159e1e2e6b1aa8ed42d557903660911eafee1131dfefa1"
+      "protected_prefix_sha256": "64aeeaa1cff5c9709e159e1e2e6b1aa8ed42d557903660911eafee1131dfefa1",
+      "renamed_byte_length": 16010,
+      "renamed_prefix_sha256": "147daf93d750b8c67bb6886c2d54b340710fdf1bd3482bbe243ec5a9ad2da0c8"
     },
     {
       "path": "ctf-web/field-notes.md",
@@ -792,7 +850,9 @@
       "path": "ctf-web/modern-playbook.md",
       "protected_original_byte_length": 7189,
       "sha256": "8a0e782dfe21a9d7caa0d6894c4bb1f21c27ba2aa29ae70c58a54b91bf8eb659",
-      "protected_prefix_sha256": "8a0e782dfe21a9d7caa0d6894c4bb1f21c27ba2aa29ae70c58a54b91bf8eb659"
+      "protected_prefix_sha256": "8a0e782dfe21a9d7caa0d6894c4bb1f21c27ba2aa29ae70c58a54b91bf8eb659",
+      "renamed_byte_length": 7192,
+      "renamed_prefix_sha256": "0673b67a76795d50971790b859679116bb08e7d20919db54aeed8bd163d241aa"
     },
     {
       "path": "ctf-web/node-and-prototype.md",
@@ -804,19 +864,25 @@
       "path": "ctf-web/pat-reference.md",
       "protected_original_byte_length": 13002,
       "sha256": "c8651bcb41200e30a572357fb697d074d9a6143e53aa2ecdfd4c2ef4def83b8d",
-      "protected_prefix_sha256": "c8651bcb41200e30a572357fb697d074d9a6143e53aa2ecdfd4c2ef4def83b8d"
+      "protected_prefix_sha256": "c8651bcb41200e30a572357fb697d074d9a6143e53aa2ecdfd4c2ef4def83b8d",
+      "renamed_byte_length": 12874,
+      "renamed_prefix_sha256": "f7c4a3eb0def808becb63c5a8fceb61d28f8d475c318d73fc6891ab248535d69"
     },
     {
       "path": "ctf-web/personal-learnings.md",
       "protected_original_byte_length": 4433,
       "sha256": "52c67a3523986ba061f0fb43b432002d9475472d966d7fa272b2d11a0d04ce02",
-      "protected_prefix_sha256": "52c67a3523986ba061f0fb43b432002d9475472d966d7fa272b2d11a0d04ce02"
+      "protected_prefix_sha256": "52c67a3523986ba061f0fb43b432002d9475472d966d7fa272b2d11a0d04ce02",
+      "renamed_byte_length": 4454,
+      "renamed_prefix_sha256": "c7115a9673d1920eb53985e9b830fe7a0fe55b65da77464d90b8a885aab9fca8"
     },
     {
       "path": "ctf-web/python-requests.md",
       "protected_original_byte_length": 3356,
       "sha256": "18b98d785463ecbbbf886b830f452d65922941e9de6ef7f3b642cf96697c2437",
-      "protected_prefix_sha256": "18b98d785463ecbbbf886b830f452d65922941e9de6ef7f3b642cf96697c2437"
+      "protected_prefix_sha256": "18b98d785463ecbbbf886b830f452d65922941e9de6ef7f3b642cf96697c2437",
+      "renamed_byte_length": 3370,
+      "renamed_prefix_sha256": "fd3ac7855b399e4a46def1b0d41e435999f7ccb7d532a102525c3ce806fe51e1"
     },
     {
       "path": "ctf-web/server-side-2.md",
@@ -882,7 +948,9 @@
       "path": "ctf-web/triage-reference.md",
       "protected_original_byte_length": 5034,
       "sha256": "8b0b0a6fb6fad5d38debe31e6e566ec30814a8a509b0df30b965e829a5bbe276",
-      "protected_prefix_sha256": "8b0b0a6fb6fad5d38debe31e6e566ec30814a8a509b0df30b965e829a5bbe276"
+      "protected_prefix_sha256": "8b0b0a6fb6fad5d38debe31e6e566ec30814a8a509b0df30b965e829a5bbe276",
+      "renamed_byte_length": 5055,
+      "renamed_prefix_sha256": "5d8b746f82f43db05b03cdd2b7e6937f24d2cba3c485854aba0d2a6b4018dab9"
     },
     {
       "path": "ctf-web/web3.md",
@@ -894,7 +962,9 @@
       "path": "ctf-writeup/triage-reference.md",
       "protected_original_byte_length": 4722,
       "sha256": "1963fd24080700fc6531594623972089a84c32270ddfb7d3f8d3157c69945d88",
-      "protected_prefix_sha256": "1963fd24080700fc6531594623972089a84c32270ddfb7d3f8d3157c69945d88"
+      "protected_prefix_sha256": "1963fd24080700fc6531594623972089a84c32270ddfb7d3f8d3157c69945d88",
+      "renamed_byte_length": 4739,
+      "renamed_prefix_sha256": "597a52d7f8f4ea7c11387c633d29fe44e99a66996def7489fd9c18e3cf34d9ae"
     }
   ]
 }

@@ -1,5 +1,7 @@
-* text=auto
+* text=auto eol=lf
 *.md text eol=lf
+*.ts text eol=lf
+*.tsv text eol=lf
 *.py text eol=lf
 *.sh text eol=lf
 *.json text eol=lf
@@ -8,17 +10,19 @@
 *.yml text eol=lf
 *.toml text eol=lf
 # Existing historical whitespace exceptions; semantic preservation is audited separately.
-ctf-crypto/exotic-crypto-2.md whitespace=-blank-at-eof
-ctf-forensics/stego-advanced.md whitespace=-blank-at-eof
-ctf-misc/pyjails.md whitespace=-trailing-space
-ctf-reverse/field-notes.md whitespace=-trailing-space
-ctf-reverse/patterns-ctf-3.md whitespace=-trailing-space
-ctf-reverse/tools-dynamic.md whitespace=-blank-at-eof
+ctf/skills/crypto/exotic-crypto-2.md whitespace=-blank-at-eof
+ctf/skills/forensics/stego-advanced.md whitespace=-blank-at-eof
+ctf/skills/misc/pyjails.md whitespace=-trailing-space
+ctf/skills/reverse/field-notes.md whitespace=-trailing-space
+ctf/skills/reverse/patterns-ctf-3.md whitespace=-trailing-space
+ctf/skills/reverse/tools-dynamic.md whitespace=-blank-at-eof
 # Relocated and imported references retain their audited source whitespace.
-ctf-*/personal-learnings.md whitespace=-blank-at-eof
-ctf-*/triage-reference.md whitespace=-blank-at-eof
-solve-challenge/personal-learnings.md whitespace=-blank-at-eof
-solve-challenge/triage-reference.md whitespace=-blank-at-eof
-ctf-crypto/modern-ciphers-4.md whitespace=-blank-at-eof
+ctf/skills/*/personal-learnings.md whitespace=-blank-at-eof
+ctf/skills/*/triage-reference.md whitespace=-blank-at-eof
+ctf/skills/slopctf/personal-learnings.md whitespace=-blank-at-eof
+ctf/skills/slopctf/triage-reference.md whitespace=-blank-at-eof
+ctf/skills/crypto/modern-ciphers-4.md whitespace=-blank-at-eof
 # SQL comment payloads intentionally require a space following the two hyphens.
-ctf-web/pat-reference.md whitespace=-trailing-space
+ctf/skills/web/pat-reference.md whitespace=-trailing-space
+*.png binary
+*.zip binary

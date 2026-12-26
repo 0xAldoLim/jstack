@@ -1,6 +1,6 @@
 # Detailed category triage and techniques
 
-Read only sections matching current evidence. The instance boundary in [scope](../docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
+Read only sections matching current evidence. The instance boundary in [scope](../common/docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
 
 ## Flag Formats
 

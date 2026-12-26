@@ -42,10 +42,10 @@ Rank by provenance, then by how directly the value is tied to the intended primi
 ## State helper
 
 ```bash
-python3 ../../scripts/ctf_state.py candidate --dir solve --value 'FLAG{candidate}' --origin static
-python3 ../../scripts/ctf_state.py verify --dir solve --candidate C1 --method checker \
+python3 ../scripts/ctf_state.py candidate --dir solve --value 'FLAG{candidate}' --origin static
+python3 ../scripts/ctf_state.py verify --dir solve --candidate C1 --method checker \
   --command './check_flag < candidate.txt' --result 'accepted: exit 0, expected digest matched'
-python3 ../../scripts/ctf_state.py status --dir solve
+python3 ../scripts/ctf_state.py status --dir solve
 ```
 
 Rejected verification methods include `claim`, `format`, `regex`, `scan`, `readme`, `model` and `tool`. A static origin does not prevent later verification; it prevents treating the static string as already verified.

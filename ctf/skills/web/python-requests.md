@@ -1,6 +1,6 @@
 # Scoped HTTP experiments and payload processing
 
-Start with a reproducible request to the assigned origin and record status, response fingerprint, parser behavior and authentication state. Read [scope](../docs/SCOPE.md) and [instance health](../docs/INSTANCE_HEALTH.md) first. A redirect, recovered URL or credential never extends the supplied target set. Use verified TLS; if a challenge supplies a private CA, configure that CA instead of disabling checks.
+Start with a reproducible request to the assigned origin and record status, response fingerprint, parser behavior and authentication state. Read [scope](../common/docs/SCOPE.md) and [instance health](../common/docs/INSTANCE_HEALTH.md) first. A redirect, recovered URL or credential never extends the supplied target set. Use verified TLS; if a challenge supplies a private CA, configure that CA instead of disabling checks.
 
 ## Bounded request queue
 

@@ -7,19 +7,21 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from lookup_knowledge import sections
+from lookup_knowledge import CATEGORIES, sections
 
 def normalized(value: str) -> str:
     return ' '.join(re.findall(r'[a-z0-9]+', value.lower()))
 
 def concepts(root: Path):
-    for path in sorted(root.glob('ctf-*/*.md')):
+    # Upstream checkouts still use the ctf- prefix.
+    paths = [path for name in CATEGORIES for folder in (name, 'ctf-' + name) for path in root.glob(folder + '/*.md')]
+    for path in sorted(paths):
         if path.name in {'SKILL.md', 'INDEX.md'}:
             continue
         for section in sections(path):
             if section['level'] > 1:
                 yield {'title': section['title'], 'body': section['text'],
-                       'category': path.parent.name, 'path': path.relative_to(root).as_posix()}
+                       'category': path.parent.name.removeprefix('ctf-'), 'path': path.relative_to(root).as_posix()}
 
 def compare(candidate, existing):
     pool = [item for item in existing if item['category'] == candidate['category']]
@@ -38,7 +40,7 @@ def compare(candidate, existing):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', action='append', nargs=2, metavar=('NAME','PATH'), required=True)
-    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     local = list(concepts(args.root.resolve()))
@@ -53,7 +55,7 @@ def main():
                 'candidate_category': candidate['category'], 'existing_overlap': neighbor['path'] if neighbor else None,
                 'duplicate_score': round(score,3), 'decision': decision, 'reason': reason,
                 'source_section_sha256': hashlib.sha256(candidate['body'].encode()).hexdigest(), 'destination_file': None})
-    destination = args.output or args.root / 'knowledge/generated-enrichment-scan.json'
+    destination = args.output or args.root / 'common/knowledge/generated-enrichment-scan.json'
     destination.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(f'wrote {len(report)} body-aware comparisons to {destination}')
     return 0

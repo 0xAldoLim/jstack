@@ -3,7 +3,7 @@ from pathlib import Path
 from validate_skills import MAJOR, parse_frontmatter, validate
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "skills"
 
 
 def test_skill_validator() -> None:
@@ -21,6 +21,6 @@ def test_direct_invocation_names_and_prompts() -> None:
 
 
 def test_dispatcher_is_discoverable() -> None:
-    metadata, errors = parse_frontmatter(ROOT / "solve-challenge" / "SKILL.md")
+    metadata, errors = parse_frontmatter(ROOT / "slopctf" / "SKILL.md")
     assert not errors
-    assert metadata["name"] == "solve-challenge"
+    assert metadata["name"] == "slopctf"

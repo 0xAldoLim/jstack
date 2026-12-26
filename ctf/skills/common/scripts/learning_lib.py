@@ -13,15 +13,15 @@ from typing import Any, Iterable
 
 
 CATEGORIES = {
-    "ctf-ai-ml",
-    "ctf-crypto",
-    "ctf-forensics",
-    "ctf-malware",
-    "ctf-misc",
-    "ctf-osint",
-    "ctf-pwn",
-    "ctf-reverse",
-    "ctf-web",
+    "ai-ml",
+    "crypto",
+    "forensics",
+    "malware",
+    "misc",
+    "osint",
+    "pwn",
+    "reverse",
+    "web",
 }
 
 REQUIRED_FIELDS = (
@@ -277,7 +277,7 @@ def iter_learning_records(root: Path, exclude: Path | None = None) -> Iterable[d
                 }
     # Failed/speculative inbox and rejected records must not suppress a later verified method.
     for area in ("accepted",):
-        directory = root / "knowledge" / area
+        directory = root / "common/knowledge" / area
         if not directory.exists():
             continue
         for path in sorted(directory.glob("*.json")):
@@ -333,7 +333,7 @@ def render_learning_markdown(record: dict[str, Any], variant_of: str | None = No
 
 
 def append_ledger(root: Path, event: dict[str, Any]) -> None:
-    ledger = root / "knowledge" / "learning-ledger.jsonl"
+    ledger = root / "common/knowledge" / "learning-ledger.jsonl"
     ledger.parent.mkdir(parents=True, exist_ok=True)
     with ledger.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(event, sort_keys=True) + "\n")

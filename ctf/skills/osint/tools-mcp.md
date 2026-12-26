@@ -13,7 +13,7 @@ screenshot, read rendered content, and step through interactive search flows.
 - [When to Use Playwright MCP vs curl/API](#when-to-use-playwright-mcp-vs-curlapi)
 
 Full tool list and the general browser workflow live in
-[../ctf-web/tools-mcp.md](../ctf-web/tools-mcp.md#playwright-mcp-browser-automation).
+[../web/tools-mcp.md](../web/tools-mcp.md#playwright-mcp-browser-automation).
 
 ---
 

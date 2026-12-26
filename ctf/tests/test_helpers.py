@@ -11,8 +11,8 @@ from instance_health import endpoint, scoped_urls, assess
 from install_tools import selected_packages
 from lookup_knowledge import search, sections
 
-ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('bounded_fuzz', ROOT/'ctf-web/scripts/async_fuzz.py')
+ROOT = Path(__file__).resolve().parents[1] / "skills"
+spec = importlib.util.spec_from_file_location('bounded_fuzz', ROOT/'web/scripts/async_fuzz.py')
 fuzz = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fuzz)
 
@@ -127,7 +127,7 @@ def test_fuzz_preserves_encoding_and_budget():
 
 
 def test_heavy_is_explicit_even_with_all():
-    manifest=json.loads((ROOT/'scripts/tool_manifest.json').read_text())
+    manifest=json.loads((ROOT/'common/scripts/tool_manifest.json').read_text())
     apt,python=selected_packages(manifest,['all'])
     assert 'torch' not in python and 'sagemath' not in apt
     apt,python=selected_packages(manifest,['all','heavy'])
@@ -136,9 +136,9 @@ def test_heavy_is_explicit_even_with_all():
 
 
 def test_lookup_reaches_late_sections_excludes_code(tmp_path):
-    directory=tmp_path/'ctf-web';directory.mkdir()
+    directory=tmp_path/'web';directory.mkdir()
     path=directory/'reference.md'
     path.write_text('# Reference\n\n## Early\nfoo\n```python\n## Fake heading\n```\n## Late quirk\nneedle namespace parser\n')
     assert 'Fake heading' not in [s['title'] for s in sections(path)]
-    results=search(tmp_path,'namespace needle','ctf-web',2)
+    results=search(tmp_path,'namespace needle','web',2)
     assert results[0]['title']=='Late quirk' and results[0]['line']==8

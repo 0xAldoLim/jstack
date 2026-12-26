@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 import pytest
 from pwn_payloads import ret2libc
-ROOT=Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "skills"
 
 def test_measured_ret2libc_addresses_and_alignment():
     payload=ret2libc(24,0x401123,0x402555,0x7f001234,0x401000)
@@ -21,7 +21,7 @@ def test_optional_pwntools_payload_generation_only(args):
     if os.name!='posix': pytest.skip('pwntools assembler workflow requires native Linux')
     pytest.importorskip('pwn')
     if args[0] in {'orw','shellcraft'} and not shutil.which('as'): pytest.skip('GNU assembler missing')
-    result=subprocess.run([sys.executable,str(ROOT/'scripts/pwn_payloads.py'),*args],capture_output=True,text=True,timeout=20)
+    result=subprocess.run([sys.executable,str(ROOT/'common/scripts/pwn_payloads.py'),*args],capture_output=True,text=True,timeout=20)
     assert result.returncode==0,result.stderr
     payload=bytes.fromhex(result.stdout.strip())
     assert payload

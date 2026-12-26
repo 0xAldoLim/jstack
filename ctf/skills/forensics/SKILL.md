@@ -1,5 +1,5 @@
 ---
-name: ctf-forensics
+name: forensics
 description: "Recover CTF evidence and flags from captures, disks, memory, logs, documents, images, audio, video, USB/Bluetooth/wireless captures and signals. Use for reconstruction and data artifacts; use OSINT for location/identity and malware for executable behavior."
 license: MIT
 compatibility: "Agent Skills compatible host (OpenCode, Codex CLI, Claude Code, or similar) with Python 3 and a shell; Kali/Linux preferred, Windows/WSL for offline artifacts. Tools install on demand."
@@ -8,9 +8,9 @@ metadata:
   version: "2.0"
 ---
 
-# ctf-forensics
+# forensics
 
-Read the [shared contract](../ctf-common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
+Read the [shared contract](../common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
 
 ## Triage from evidence
 

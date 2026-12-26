@@ -190,7 +190,7 @@ d.execute_script(f"document.getElementsByName('answer')[0].value={eval(expr)}")
 d.find_element_by_tag_name('form').submit()
 ```
 
-**Key insight:** Dynamic CAPTCHAs are often too short-lived for manual solves but trivial for a 1-second Selenium + Tesseract loop. When OCR alone fails, pair it with a cmap reference library (see ctf-osint/web-and-dns.md).
+**Key insight:** Dynamic CAPTCHAs are often too short-lived for manual solves but trivial for a 1-second Selenium + Tesseract loop. When OCR alone fails, pair it with a cmap reference library (see osint/web-and-dns.md).
 
 **References:** Square CTF 2018 — C8, writeups 12160, 12178
 

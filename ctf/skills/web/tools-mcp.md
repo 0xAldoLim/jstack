@@ -38,7 +38,7 @@ exercised. Without the proxy flag the two servers never see each other's traffic
 
 For interacting with the CTF *platform* itself (reading challenges, downloading
 attachments, submitting flags) see
-[../solve-challenge/SKILL.md](../solve-challenge/SKILL.md#ctf-platform-interaction-via-playwright-mcp).
+[../slopctf/SKILL.md](../slopctf/SKILL.md#ctf-platform-interaction-via-playwright-mcp).
 
 ---
 

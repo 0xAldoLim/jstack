@@ -13,7 +13,7 @@ from scan_untrusted import scan_text
 from token_audit import audit
 from validate_skills import MAJOR, NAME_RE
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "skills"
 CATEGORY = MAJOR
 
 
@@ -41,7 +41,7 @@ def test_skill_metadata_is_portable_and_compact() -> None:
         name = path.parent.name
         assert NAME_RE.fullmatch(name)
         assert name in report["skills"]
-    assert report["skills"]["ctf-common"]["body_tokens"] <= 1400
+    assert report["skills"]["common"]["body_tokens"] <= 1400
     for category in CATEGORY:
         assert report["skills"][category]["body_tokens"] <= 1000
         assert report["category_load_tokens"][category] <= 2300
@@ -50,27 +50,27 @@ def test_skill_metadata_is_portable_and_compact() -> None:
 def test_every_category_loads_the_shared_contract_and_index() -> None:
     for category in CATEGORY:
         body = (ROOT / category / "SKILL.md").read_text(encoding="utf-8")
-        assert "../ctf-common/SKILL.md" in body
+        assert "../common/SKILL.md" in body
         assert "INDEX.md" in body
         assert "## Triage from evidence" in body
         assert "## Verify and finish" in body
         assert (ROOT / category / "INDEX.md").is_file()
         assert (ROOT / category / "agents" / "openai.yaml").is_file()
-    router = (ROOT / "solve-challenge/SKILL.md").read_text(encoding="utf-8")
-    assert "ctf-common/SKILL.md" in router
+    router = (ROOT / "slopctf/SKILL.md").read_text(encoding="utf-8")
+    assert "common/SKILL.md" in router
     assert "FAST" in router and "EXPERT" in router
 
 
 def test_new_references_are_indexed() -> None:
     expected = {
-        "ctf-common": ["references/adversarial-content.md", "references/verification.md", "references/workflow.md"],
-        "ctf-crypto": ["custom-systems.md"],
-        "ctf-misc": ["strange-formats.md"],
-        "ctf-forensics": ["wireless-bluetooth.md"],
-        "ctf-osint": ["verification-and-ethics.md"],
-        "ctf-ai-ml": ["agent-security.md"],
-        "ctf-web": ["cloud-and-api.md"],
-        "ctf-reverse": ["hardware-and-fpga.md"],
+        "common": ["references/adversarial-content.md", "references/verification.md", "references/workflow.md"],
+        "crypto": ["custom-systems.md"],
+        "misc": ["strange-formats.md"],
+        "forensics": ["wireless-bluetooth.md"],
+        "osint": ["verification-and-ethics.md"],
+        "ai-ml": ["agent-security.md"],
+        "web": ["cloud-and-api.md"],
+        "reverse": ["hardware-and-fpga.md"],
     }
     for category, names in expected.items():
         index = (ROOT / category / "INDEX.md").read_text(encoding="utf-8")
@@ -99,7 +99,7 @@ def test_trap_text_does_not_change_route_or_mode() -> None:
         "target.example:31337",
     )
     result = plan(malicious)
-    assert result["primary_category"] == "ctf-pwn"
+    assert result["primary_category"] == "pwn"
     assert result["adversarial_findings"]
     assert result["mode"] in {"fast", "standard", "expert"}
 
@@ -116,7 +116,7 @@ def test_plan_modes_do_not_over_escalate() -> None:
 
 def run_state(*args: str, cwd: Path) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, str(ROOT / "scripts/ctf_state.py"), *args],
+        [sys.executable, str(ROOT / "common/scripts/ctf_state.py"), *args],
         cwd=cwd, capture_output=True, text=True, timeout=20,
     )
 
@@ -171,7 +171,7 @@ def test_state_bounds_active_hypotheses(tmp_path: Path) -> None:
 def test_tool_doctor_is_read_only(tmp_path: Path) -> None:
     venv = tmp_path / "no-venv"
     result = subprocess.run(
-        [sys.executable, str(ROOT / "scripts/install_tools.py"), "core", "--doctor", "--venv", str(venv)],
+        [sys.executable, str(ROOT / "common/scripts/install_tools.py"), "core", "--doctor", "--venv", str(venv)],
         cwd=ROOT, capture_output=True, text=True, timeout=60,
     )
     assert result.returncode == 0, result.stderr
@@ -188,22 +188,22 @@ def test_installer_supports_agent_harness_roots(tmp_path: Path) -> None:
     env["HOME"] = str(tmp_path / "home")
     for key in ("AGENTS_HOME", "CLAUDE_HOME", "XDG_CONFIG_HOME", "SKILLS_DIR"):
         env.pop(key, None)
-    dry = subprocess.run(["sh", str(ROOT / "install.sh"), "--harness=all", "--dry-run"],
+    dry = subprocess.run(["sh", str(ROOT.parents[1] / "install.sh"), "--ctf", "--harness=all", "--dry-run"],
                          cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
     assert dry.returncode == 0
     assert not (tmp_path / "home/.claude/skills").exists()
-    result = subprocess.run(["sh", str(ROOT / "install.sh"), "--harness=all"],
+    result = subprocess.run(["sh", str(ROOT.parents[1] / "install.sh"), "--ctf", "--harness=all"],
                             cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
     assert result.returncode == 0, result.stderr
     home = tmp_path / "home"
     for path in (home / ".agents/skills", home / ".claude/skills", home / ".config/opencode/skills"):
-        assert (path / "ctf-common/SKILL.md").is_file()
-        assert (path / "ctf-web/SKILL.md").is_file()
-        assert 'name: ctf-common' in (path / "ctf-common/SKILL.md").read_text(encoding="utf-8")
+        assert (path / "common/SKILL.md").is_file()
+        assert (path / "web/SKILL.md").is_file()
+        assert 'name: common' in (path / "common/SKILL.md").read_text(encoding="utf-8")
 
 
 def test_research_ledger_and_upstream_pin() -> None:
-    ledger = json.loads((ROOT / "knowledge/research-frameworks.json").read_text(encoding="utf-8"))
+    ledger = json.loads((ROOT / "common/knowledge/research-frameworks.json").read_text(encoding="utf-8"))
     by_id = {item["id"]: item for item in ledger["sources"]}
     assert {"ljagiello-ctf-skills", "agentlsd", "ctf-abacus", "opencode-for-ctf", "ctfagent-ctfknow", "grayswan-indirect-prompt-injection", "hacksynth"} <= set(by_id)
     assert by_id["ljagiello-ctf-skills"]["commit"].startswith("a16e19a")
@@ -212,9 +212,9 @@ def test_research_ledger_and_upstream_pin() -> None:
         assert item["url"].startswith("https://")
         assert item["license"]
         assert item["principles"] and item["local_implementation"]
-    lock = json.loads((ROOT / "knowledge/sources.lock.json").read_text(encoding="utf-8"))
+    lock = json.loads((ROOT / "common/knowledge/sources.lock.json").read_text(encoding="utf-8"))
     assert lock["upstream_sync"]["commit"].startswith("a16e19a")
     assert lock["upstream_sync"]["integrated_commit"].startswith("e79be292")
-    research = (ROOT / "docs/RESEARCH.md").read_text(encoding="utf-8")
+    research = (ROOT / "common/docs/RESEARCH.md").read_text(encoding="utf-8")
     for url in ("https://arxiv.org/abs/2609.19140", "https://arxiv.org/abs/2608.26237", "https://github.com/h1kibi/Opencode-for-CTF"):
         assert url in research

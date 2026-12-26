@@ -1,6 +1,6 @@
 # Personal verified challenge learnings
 
-Read only sections matching current evidence. The instance boundary in [scope](../docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
+Read only sections matching current evidence. The instance boundary in [scope](../common/docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
 
 ## Local Learnings Appended 2026-04-19
 

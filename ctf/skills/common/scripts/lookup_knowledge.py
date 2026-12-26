@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 
+CATEGORIES = ("common", "web", "pwn", "crypto", "reverse", "forensics", "osint", "malware", "misc", "ai-ml")
 TOKEN = re.compile(r"[a-z0-9][a-z0-9_+.-]+")
 
 
@@ -40,7 +41,7 @@ def search(root: Path, query: str, category: str | None = None, limit: int = 5):
     if not wanted:
         return []
     candidates = []
-    directories = [root / category] if category else sorted(root.glob("ctf-*"))
+    directories = [root / category] if category else [root / name for name in sorted(CATEGORIES)]
     for directory in directories:
         for path in sorted(directory.rglob("*.md")):
             if path.name in {"SKILL.md", "INDEX.md"}:
@@ -62,8 +63,8 @@ def search(root: Path, query: str, category: str | None = None, limit: int = 5):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query")
-    parser.add_argument("--category", choices=["ctf-" + name for name in ("common", "web", "pwn", "crypto", "reverse", "forensics", "osint", "malware", "misc", "ai-ml")])
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--category", choices=CATEGORIES)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--limit", type=int, default=5)
     args = parser.parse_args()
     if not 1 <= args.limit <= 20:

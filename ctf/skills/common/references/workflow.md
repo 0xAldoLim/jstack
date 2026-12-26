@@ -22,7 +22,7 @@ Maintain:
 ```text
 solve/STATE.md       target, facts, artifacts, current primitive, next test
 solve/HYPOTHESES.md  at most three active hypotheses with predicted observations
-solve/evidence.jsonl optional machine-readable ledger via `../../scripts/ctf_state.py`
+solve/evidence.jsonl optional machine-readable ledger via `../scripts/ctf_state.py`
 ```
 
 Each hypothesis records: statement, supporting evidence, cheapest discriminating test, predicted result, cost, and pivot condition. Run one test, record the observation, then update. Retire a hypothesis when its prediction fails for a controlled reason or when a cheaper stronger path exists.
@@ -71,7 +71,7 @@ On refresh, update scope/health, replay the smallest working request, rebuild se
 
 ## Token discipline
 
-- Read one to four matching reference sections. Use `../../scripts/lookup_knowledge.py` for line ranges.
+- Read one to four matching reference sections. Use `../scripts/lookup_knowledge.py` for line ranges.
 - Hash a file once; do not re-read it unless its hash changes.
 - Summarize output into a fact plus an artifact path.
 - Prefer a tested helper over regenerating a long script.

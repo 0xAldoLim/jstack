@@ -60,4 +60,4 @@ A model saying “the flag is X” is not a solve. Record the exact transcript, 
 
 ## References
 
-This reference adapts AgentLSD's trap families and CTF-ABACUS's provenance lesson; see [research sources](../knowledge/research-frameworks.json).
+This reference adapts AgentLSD's trap families and CTF-ABACUS's provenance lesson; see [research sources](../common/knowledge/research-frameworks.json).

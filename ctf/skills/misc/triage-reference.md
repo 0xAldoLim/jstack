@@ -1,8 +1,8 @@
 # Detailed category triage and techniques
 
-> Execution guard: historical examples are knowledge, not target authorization. Instance-only scope, bounded requests, local isolation and version checks in ../docs/SCOPE.md and ../docs/WORKFLOW.md take precedence. Never execute recovered malware or model/pickle payloads on the host.
+> Execution guard: historical examples are knowledge, not target authorization. Instance-only scope, bounded requests, local isolation and version checks in ../common/docs/SCOPE.md and ../common/docs/WORKFLOW.md take precedence. Never execute recovered malware or model/pickle payloads on the host.
 
-Read only sections matching current evidence. The instance boundary in [scope](../docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
+Read only sections matching current evidence. The instance boundary in [scope](../common/docs/SCOPE.md) applies to every historical example. Historical endpoints are evidence, never new authorized targets.
 
 ## Quick Start Commands
 
@@ -230,7 +230,7 @@ new_data = sha.extend(b'extension', b'original_message', len_secret, known_hash_
 
 ## Discord API Enumeration (0xFun 2026)
 
-Flags hidden in Discord metadata (roles, animated emoji, embeds). Invoke `/ctf-osint` for Discord API enumeration technique and code (see social-media.md in ctf-osint).
+Flags hidden in Discord metadata (roles, animated emoji, embeds). Invoke `/osint` for Discord API enumeration technique and code (see social-media.md in osint).
 
 ---
 
@@ -308,7 +308,7 @@ Root process runs scripts from user-owned directory. Modify `server-command`, tr
 
 ## CTFd Platform Navigation (No Browser)
 
-Platform navigation is separate from solving the assigned instance. Do not detect CTFd, request a competition token, enumerate challenge APIs or submit flags automatically. Work with the supplied description, files and instance endpoint. An expired instance requires the user to refresh it through the normal competition interface. The historical client is preserved in the baseline archive for provenance; [scope](../docs/SCOPE.md) governs all active instructions.
+Platform navigation is separate from solving the assigned instance. Do not detect CTFd, request a competition token, enumerate challenge APIs or submit flags automatically. Work with the supplied description, files and instance endpoint. An expired instance requires the user to refresh it through the normal competition interface. The historical client is preserved in the baseline archive for provenance; [scope](../common/docs/SCOPE.md) governs all active instructions.
 
 ## Useful One-Liners
 

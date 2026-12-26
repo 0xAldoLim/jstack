@@ -9,7 +9,7 @@ from pathlib import Path
 
 from instance_health import http_observation, assess
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "skills"
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -54,7 +54,7 @@ def test_health_cli_stops_after_two_expiry_checks(tmp_path):
     with server() as url:
         scope=tmp_path/'scope.json'
         scope.write_text(json.dumps({'kind':'challenge_instance','target':url+'/expired'}))
-        result=subprocess.run([sys.executable,str(ROOT/'scripts/instance_health.py'),'--scope',str(scope),'--timeout','1'],capture_output=True,text=True,timeout=8)
+        result=subprocess.run([sys.executable,str(ROOT/'common/scripts/instance_health.py'),'--scope',str(scope),'--timeout','1'],capture_output=True,text=True,timeout=8)
         value=json.loads(result.stdout)
         assert result.returncode==3 and value['checks']==2
         assert Handler.seen==['/expired','/expired']

@@ -9,17 +9,23 @@ replace=0
 dry_run=0
 harness=agents
 custom_target=
+packs=core
+# Git Bash turns ln -s into a copy without saying so, so ask for a real copy there.
+case $(uname -s) in MINGW*|MSYS*|CYGWIN*) mode=copy ;; esac
 for option in "$@"; do
     case "$option" in
+        --ctf) packs="core ctf" ;;
+        --ctf-only) packs=ctf ;;
         --copy) mode=copy ;;
         --replace) replace=1 ;;
         --dry-run) dry_run=1 ;;
         --harness=*) harness=${option#*=} ;;
         --target=*) custom_target=${option#*=} ;;
         --help|-h)
-            printf '%s\n' 'usage: sh install.sh [--copy] [--replace] [--dry-run] [--harness=agents|claude|opencode|all] [--target=DIR]'
-            printf '%s\n' 'Default: link each skill into ~/.agents/skills. --harness all installs into agents, claude and opencode discovery roots.'
-            printf '%s\n' 'SKILLS_DIR overrides the destination. --copy includes docs/scripts/schemas/knowledge/prompts for standalone use.'
+            printf '%s\n' 'usage: sh install.sh [--ctf|--ctf-only] [--copy] [--replace] [--dry-run] [--harness=agents|codex|claude|opencode|all] [--target=DIR]'
+            printf '%s\n' 'Default: jstack without the ctf skills. --ctf adds them. --ctf-only installs just them.'
+            printf '%s\n' 'Links each skill into ~/.agents/skills (Codex and most others). Copies on Windows, or with --copy.'
+            printf '%s\n' '--harness=claude uses ~/.claude/skills. --harness=all installs into every root. SKILLS_DIR overrides the destination.'
             exit 0 ;;
         --harness|--target)
             printf 'use %s=VALUE (the separate-argument form is ambiguous)\n' "$option" >&2
@@ -34,7 +40,7 @@ elif [ -n "${SKILLS_DIR:-}" ]; then
     destinations=$SKILLS_DIR
 else
     case $harness in
-        agents) destinations="${AGENTS_HOME:-$HOME/.agents}/skills" ;;
+        agents|codex) destinations="${AGENTS_HOME:-$HOME/.agents}/skills" ;;
         claude) destinations="${CLAUDE_HOME:-$HOME/.claude}/skills" ;;
         opencode) destinations="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills" ;;
         all)
@@ -42,14 +48,19 @@ else
 ${CLAUDE_HOME:-$HOME/.claude}/skills
 ${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills" ;;
         *)
-            printf 'unknown harness: %s (use agents, claude, opencode or all)\n' "$harness" >&2
+            printf 'unknown harness: %s (use agents, codex, claude, opencode or all)\n' "$harness" >&2
             exit 2 ;;
     esac
 fi
 
-dest_file=$(mktemp "${TMPDIR:-/tmp}/ctf-skills-dest.XXXXXX")
-trap 'rm -f "$dest_file"' 0 1 2 15
+work=$(mktemp -d "${TMPDIR:-/tmp}/jstack-install.XXXXXX")
+trap 'rm -rf "$work"' 0 1 2 15
+dest_file=$work/destinations
+skill_list=$work/skills
 printf '%s\n' "$destinations" > "$dest_file"
+for pack in $packs; do
+    for skill_file in "$repo_dir/$pack"/skills/*/SKILL.md; do printf '%s\n' "${skill_file%/*}"; done
+done > "$skill_list"
 if ! grep -q '[^[:space:]]' "$dest_file"; then
     printf '%s\n' 'no destination selected' >&2
     exit 2
@@ -63,27 +74,19 @@ while IFS= read -r destination; do
     case "$resolved" in
         "$repo_dir"|"$repo_dir/"|"$repo_dir/"*) printf 'destination must be outside the source checkout: %s\n' "$destination" >&2; exit 2 ;;
     esac
-    for skill_file in "$repo_dir"/*/SKILL.md; do
-        skill_dir=${skill_file%/*}
+    while IFS= read -r skill_dir; do
         target="$destination/${skill_dir##*/}"
         if [ -L "$target" ] && [ "$(readlink "$target")" = "$skill_dir" ] && [ "$mode" = link ]; then continue; fi
         if { [ -e "$target" ] || [ -L "$target" ]; } && [ "$replace" != 1 ]; then
             printf 'existing skill preserved: %s; use --replace for a recoverable backup\n' "$target" >&2
             exit 1
         fi
-    done
-    if [ "$mode" = copy ]; then
-        for shared in docs scripts schemas knowledge prompts; do
-            if { [ -e "$destination/$shared" ] || [ -L "$destination/$shared" ]; } && [ "$replace" != 1 ]; then
-                printf 'existing shared directory preserved: %s; use --replace for a recoverable backup\n' "$destination/$shared" >&2
-                exit 1
-            fi
-        done
-    fi
+    done < "$skill_list"
 done < "$dest_file"
 
+count=$(wc -l < "$skill_list" | tr -d ' ')
 if [ "$dry_run" = 1 ]; then
-    printf 'would install skills via %s into:\n' "$mode"
+    printf 'would install %s skills (%s) via %s into:\n' "$count" "$packs" "$mode"
     while IFS= read -r destination; do [ -n "$destination" ] || continue; printf '  %s\n' "$destination"; done < "$dest_file"
     exit 0
 fi
@@ -91,31 +94,17 @@ fi
 while IFS= read -r destination; do
     [ -n "$destination" ] || continue
     mkdir -p "$destination"
-    backup_dir="${destination%/}.ctf-backup-$$"
-    for skill_file in "$repo_dir"/*/SKILL.md; do
-        skill_dir=${skill_file%/*}
-        skill_name=${skill_dir##*/}
-        target="$destination/$skill_name"
-        if [ -L "$target" ] && [ "$(readlink "$target")" = "$skill_dir" ] && [ "$mode" = link ]; then
-            printf 'current %s at %s\n' "$skill_name" "$destination"
-            continue
-        fi
+    backup_dir="${destination%/}.jstack-backup-$$"
+    while IFS= read -r skill_dir; do
+        target="$destination/${skill_dir##*/}"
+        if [ -L "$target" ] && [ "$(readlink "$target")" = "$skill_dir" ] && [ "$mode" = link ]; then continue; fi
         if [ -e "$target" ] || [ -L "$target" ]; then
             mkdir -p "$backup_dir"
             mv -- "$target" "$backup_dir/"
         fi
         if [ "$mode" = copy ]; then cp -R -- "$skill_dir" "$destination/"; else ln -s -- "$skill_dir" "$target"; fi
-    done
-    if [ "$mode" = copy ]; then
-        for shared in docs scripts schemas knowledge prompts; do
-            [ -d "$repo_dir/$shared" ] || continue
-            if [ -e "$destination/$shared" ] || [ -L "$destination/$shared" ]; then
-                mkdir -p "$backup_dir"
-                mv -- "$destination/$shared" "$backup_dir/"
-            fi
-            cp -R -- "$repo_dir/$shared" "$destination/"
-        done
-    fi
-    printf 'installed into %s\n' "$destination"
+    done < "$skill_list"
+    printf 'installed %s skills into %s\n' "$count" "$destination"
+    [ ! -d "$backup_dir" ] || printf 'old copies moved to %s\n' "$backup_dir"
 done < "$dest_file"
-printf 'CTF skills ready. Never auto-push. Verify with: python3 <bundle>/scripts/validate_skills.py\n'
+printf 'done. start a new session, then run setup.\n'

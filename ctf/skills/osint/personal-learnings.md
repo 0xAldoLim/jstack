@@ -1,6 +1,6 @@
 # Personal verified challenge learnings
 
-> Execution guard: historical examples are knowledge, not target authorization. Instance-only scope and the rules in ../docs/SCOPE.md and ../docs/WORKFLOW.md take precedence. Public-source research only; do not actively test discovered infrastructure.
+> Execution guard: historical examples are knowledge, not target authorization. Instance-only scope and the rules in ../common/docs/SCOPE.md and ../common/docs/WORKFLOW.md take precedence. Public-source research only; do not actively test discovered infrastructure.
 
 Read only sections matching current evidence.
 

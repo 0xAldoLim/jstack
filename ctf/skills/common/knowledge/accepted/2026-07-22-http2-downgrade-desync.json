@@ -1,6 +1,6 @@
 {
   "title": "HTTP/2 downgrade desynchronization as a request-smuggling variant",
-  "category": "ctf-web",
+  "category": "web",
   "subcategories": ["request-smuggling", "http2", "proxy-parser-differential"],
   "trigger_conditions": [
     "The edge accepts HTTP/2 while the origin receives reconstructed HTTP/1.1.",
@@ -16,7 +16,7 @@
   "flag_verified": false,
   "failure_modes": ["The edge and origin both enforce strict H2 translation.", "The connection is not reused.", "Observed errors come from ordinary header rejection rather than boundary disagreement."],
   "when_not_to_use": ["The service is HTTP/1 end to end.", "The challenge provides no proxy or translation layer.", "Testing could affect unrelated users; use an isolated instance or do not proceed."],
-  "related_existing_techniques": ["ctf-web/client-side.md HTTP request smuggling via cache proxy"],
+  "related_existing_techniques": ["web/client-side.md HTTP request smuggling via cache proxy"],
   "source_type": "external_enrichment",
   "source_reference": "yaklang/hack-skills@c9a4b9ee8645eb60763eb4eef172f1ecb0a5b3e8:skills/request-smuggling/SKILL.md (MIT)",
   "confidence": "high",

@@ -1,5 +1,5 @@
 ---
-name: ctf-reverse
+name: reverse
 description: "Understand and solve compiled, packed or obfuscated CTF targets: ELF, PE, Mach-O, Go, Rust, .NET, Java, Android, WebAssembly, Python bytecode, firmware, FPGA/HDL artifacts and custom VMs. Use before exploitation when behavior, transform or validation logic is the blocker."
 license: MIT
 compatibility: "Agent Skills compatible host (OpenCode, Codex CLI, Claude Code, or similar) with Python 3 and a shell; Kali/Linux preferred. Executing unknown samples requires isolation. Tools install on demand."
@@ -8,9 +8,9 @@ metadata:
   version: "2.0"
 ---
 
-# ctf-reverse
+# reverse
 
-Read the [shared contract](../ctf-common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
+Read the [shared contract](../common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
 
 ## Triage from evidence
 
@@ -29,7 +29,7 @@ Identify format, architecture, runtime, packed/tail data and the validation boun
 
 Prefer Ghidra headless when useful, then rizin/radare2, then objdump/readelf plus Capstone/Unicorn. Use angr/Z3 only for a tractable slice with modeled I/O and concrete checks; validate the candidate in the original checker. Extractor/runtime tools must match version/ABI. Execute unknown samples only in an isolated local environment; inspect static code first.
 
-Route to [pwn](../ctf-pwn/SKILL.md) after identifying a real corruption primitive, or [crypto](../ctf-crypto/SKILL.md) after lifting exact equations. Do not reverse every function when one comparison or one transform is decisive.
+Route to [pwn](../pwn/SKILL.md) after identifying a real corruption primitive, or [crypto](../crypto/SKILL.md) after lifting exact equations. Do not reverse every function when one comparison or one transform is decisive.
 
 ## Verify and finish
 

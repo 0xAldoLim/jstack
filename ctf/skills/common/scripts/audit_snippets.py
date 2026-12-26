@@ -7,10 +7,11 @@ import collections
 import json
 import re
 from pathlib import Path
+from lookup_knowledge import CATEGORIES
 
 def audit(root: Path) -> list[dict]:
     rows=[]
-    for path in sorted(root.glob('ctf-*/*.md')):
+    for path in sorted(path for name in CATEGORIES for path in root.glob(name+'/*.md')):
         lines=path.read_text(encoding='utf-8').splitlines()
         fence=None;body=[];start=0;language=''
         for line_number,line in enumerate(lines,1):
@@ -37,7 +38,7 @@ def audit(root: Path) -> list[dict]:
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
     parser.add_argument('--output',type=Path)
     args=parser.parse_args()
     rows=audit(args.root.resolve())

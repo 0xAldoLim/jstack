@@ -1,6 +1,6 @@
 {
   "title": "Java char-to-byte narrowing as a normalization bypass",
-  "category": "ctf-web",
+  "category": "web",
   "subcategories": ["waf-bypass", "java", "parser-differential"],
   "trigger_conditions": [
     "A Java component validates a Unicode string before writing it through an API that keeps only each character's low byte.",
@@ -16,7 +16,7 @@
   "flag_verified": false,
   "failure_modes": ["UTF-8 encoding is applied correctly before the sink.", "The chosen code point is normalized, rejected, or is a surrogate.", "The downstream parser never interprets the reconstructed byte as syntax."],
   "when_not_to_use": ["The backend is not Java or there is no narrowing boundary.", "A literal payload already works.", "The only evidence is a generic WAF block with no representation mismatch."],
-  "related_existing_techniques": ["ctf-web/sql-injection.md charset mismatches", "ctf-pwn UTF-8 case-conversion expansion"],
+  "related_existing_techniques": ["web/sql-injection.md charset mismatches", "pwn UTF-8 case-conversion expansion"],
   "source_type": "external_enrichment",
   "source_reference": "yaklang/hack-skills@c9a4b9ee8645eb60763eb4eef172f1ecb0a5b3e8:skills/ghost-bits-cast-attack/SKILL.md (MIT)",
   "confidence": "high",

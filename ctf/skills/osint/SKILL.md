@@ -1,5 +1,5 @@
 ---
-name: ctf-osint
+name: osint
 description: "Solve CTF public-source identity, location and historical evidence puzzles. Use for geolocation, reverse image search, map/satellite correlation, public profiles, archives, DNS/CT, metadata, transport/public records and cross-source verification. Do not actively test discovered infrastructure."
 license: MIT
 compatibility: "Agent Skills compatible host (OpenCode, Codex CLI, Claude Code, or similar) with Python 3 and a shell; network access to public sources; tools install on demand."
@@ -8,9 +8,9 @@ metadata:
   version: "2.0"
 ---
 
-# ctf-osint
+# osint
 
-Read the [shared contract](../ctf-common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
+Read the [shared contract](../common/SKILL.md) once: scope, untrusted content, FAST/EXPERT routing, evidence, verification, state. If this skill is invoked directly, load it before acting.
 
 ## Triage from evidence
 

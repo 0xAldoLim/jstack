@@ -8,14 +8,14 @@ from append_learning import append_record
 from learning_lib import classify_record, find_duplicate, load_record, validate_record
 
 
-ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "knowledge" / "accepted" / "2026-07-22-java-ghost-bits.json"
+ROOT = Path(__file__).resolve().parents[1] / "skills"
+BASE = ROOT / "common/knowledge" / "accepted" / "2026-07-22-java-ghost-bits.json"
 
 
 def test_learning_records_match_required_contract() -> None:
-    schema = json.loads((ROOT / "schemas" / "learning.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "common/schemas" / "learning.schema.json").read_text(encoding="utf-8"))
     required = set(schema["required"])
-    for path in sorted((ROOT / "knowledge" / "accepted").glob("*.json")):
+    for path in sorted((ROOT / "common/knowledge" / "accepted").glob("*.json")):
         record = load_record(path)
         assert not validate_record(record)
         assert required <= record.keys()
@@ -78,7 +78,7 @@ def test_verified_unique_record_can_auto_accept() -> None:
 def test_append_pipeline_never_overwrites_and_ledgers(tmp_path: Path) -> None:
     record = load_record(BASE)
     record.update({
-        "identifier": "ctf-web:synthetic-append",
+        "identifier": "web:synthetic-append",
         "title": "Synthetic append-only pipeline technique",
         "commands_or_code": "synthetic-command --safe-placeholder",
         "verification_evidence": "A synthetic test verifies deterministic append behavior.",
@@ -94,7 +94,7 @@ def test_append_pipeline_never_overwrites_and_ledgers(tmp_path: Path) -> None:
     destination = append_record(tmp_path, source)
     first = destination.read_bytes()
     assert record["title"].encode() in first
-    assert (tmp_path / "knowledge" / "learning-ledger.jsonl").is_file()
+    assert (tmp_path / "common/knowledge" / "learning-ledger.jsonl").is_file()
     with pytest.raises(ValueError, match="equivalent technique exists"):
         append_record(tmp_path, source)
     assert destination.read_bytes() == first

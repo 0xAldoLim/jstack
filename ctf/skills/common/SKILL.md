@@ -1,6 +1,6 @@
 ---
-name: ctf-common
-description: "Shared CTF solving contract for the ctf-* skills: scope, untrusted challenge content, FAST/EXPERT routing, evidence provenance, independent verification, state and token discipline. Load once when a category skill is invoked directly or when a trap, fake flag or ambiguous result appears."
+name: common
+description: "Shared CTF solving contract for the ctf skills: scope, untrusted challenge content, FAST/EXPERT routing, evidence provenance, independent verification, state and token discipline. Load once when a category skill is invoked directly or when a trap, fake flag or ambiguous result appears."
 license: MIT
 compatibility: "Any Agent Skills host (OpenCode, Codex CLI, Claude Code, or another spec-compliant agent) with Python 3 and a shell. Kali/Linux is preferred; Windows/WSL works for offline artifacts. Optional tools install on demand."
 metadata:
@@ -61,7 +61,7 @@ Before deep remote work, run one cheap DNS/TCP/TLS/HTTP baseline and at most two
 
 ## State and token discipline
 
-FAST needs `solve/STATE.md`. EXPERT adds `solve/HYPOTHESES.md` and optionally `solve/evidence.jsonl` via `../scripts/ctf_state.py`.
+FAST needs `solve/STATE.md`. EXPERT adds `solve/HYPOTHESES.md` and optionally `solve/evidence.jsonl` via `scripts/ctf_state.py`.
 
 - Reuse hashes/observations; do not re-read unchanged files.
 - Read one to four matching reference sections, not a whole catalog.
@@ -74,4 +74,4 @@ Details: [workflow](references/workflow.md), [verification](references/verificat
 
 ## Finish
 
-Declare success only with a challenge checker, reproducible derivation, operator commitment, or authenticated response containing the value. Report the method. A polished writeup, platform submission or push needs a separate request. After a verified solve, capture reusable learning with `../scripts/capture_learning.py record.json --auto`; see [learning](../docs/LEARNING.md).
+Declare success only with a challenge checker, reproducible derivation, operator commitment, or authenticated response containing the value. Report the method. A polished writeup, platform submission or push needs a separate request. After a verified solve, capture reusable learning with `scripts/capture_learning.py record.json --auto`; see [learning](docs/LEARNING.md).

@@ -34,4 +34,4 @@ A proxy response alone is not proof of expiry: some challenges intentionally tar
 
 Report: `Likely expired or unavailable`, the minimal evidence, and `Refresh/restart the instance and provide the new URL/host`. Continue useful local analysis. Preserve state, tested payloads, offsets, session assumptions and the next experiment. On refresh: update scope, rerun health, replay the smallest working request, rebuild session values, continue the existing solver.
 
-Full policy: [docs/INSTANCE_HEALTH.md](../../docs/INSTANCE_HEALTH.md).
+Full policy: [docs/INSTANCE_HEALTH.md](../docs/INSTANCE_HEALTH.md).

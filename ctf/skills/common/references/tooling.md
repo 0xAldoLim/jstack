@@ -53,4 +53,4 @@ source ~/.local/share/ctf-tools/venv/bin/activate
 - Inspect static code and archive structure before running anything.
 - For kernel/VM work, use a dedicated disposable environment.
 
-Full details: [docs/TOOLS.md](../../docs/TOOLS.md).
+Full details: [docs/TOOLS.md](../docs/TOOLS.md).

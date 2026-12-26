@@ -34,11 +34,11 @@ def verify(root: Path, manifest_path: Path) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[3])
     parser.add_argument("--manifest", type=Path)
     args = parser.parse_args()
     root = args.root.resolve()
-    manifest = args.manifest or root / "knowledge" / "integrity-manifest.json"
+    manifest = args.manifest or root / "skills/common/knowledge" / "integrity-manifest.json"
     errors = verify(root, manifest)
     if errors:
         print("knowledge preservation verification failed:")
