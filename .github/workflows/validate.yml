@@ -8,21 +8,18 @@ concurrency:
 jobs:
   core:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: oven-sh/setup-bun@v2
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - run: python -m pip install PyYAML
       - run: sh core/check.sh
   ctf:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     strategy:
       matrix:
         python: ['3.11', '3.12']
@@ -35,3 +32,20 @@ jobs:
       - run: sh ctf/check.sh
         env:
           PYTHON: python
+  statechart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        file: [chart, cli, config-fuzz, corpus, differential, lean-attribute, lean-cli, lean-deps, lean-live, lean-render, lean-steps, lean-view, messages, pipeline, plain-tlc, render, tlc-out]
+    defaults:
+      run:
+        working-directory: core/skills/statechart/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --no-audit --no-fund
+      - run: node --disable-warning=ExperimentalWarning --test test/${{ matrix.file }}.test.ts

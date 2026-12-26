@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
-# Runs every check for core/. The TypeScript tests need bun and node 22.18+, and are skipped without them.
+# Runs every check for core/. The watch-pr tests need bun and are skipped without it.
+# The statechart tests are slow, so they run on their own: npm test in skills/statechart/scripts, on node 22.18+.
 set -u
 cd "$(dirname -- "$0")" || exit 1
 py=${PYTHON:-python3}
@@ -13,11 +14,6 @@ if command -v bun >/dev/null 2>&1; then
     run watch-pr sh -c 'cd skills/braindead/scripts && bun install --frozen-lockfile && bun test ./watch-pr'
 else
     echo "skip watch-pr tests: bun is not installed"
-fi
-if node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 23 || (a === 23 && b >= 6) || (a === 22 && b >= 18) ? 0 : 1)' 2>/dev/null; then
-    run statechart sh -c 'cd skills/statechart/scripts && npm install --no-package-lock --no-audit --no-fund && npm test'
-else
-    echo "skip statechart tests: they need node 22.18 or newer"
 fi
 wait
 bad=0
