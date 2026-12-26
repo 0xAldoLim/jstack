@@ -9,3 +9,4 @@ output/
 work/
 agent_flag.txt
 *.flag
+node_modules/

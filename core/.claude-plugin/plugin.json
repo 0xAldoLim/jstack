@@ -1,0 +1,17 @@
+{
+  "name": "jstack",
+  "version": "1.0.0",
+  "description": "pstack by Lauren Tan, reworked for Claude Code and Codex. Start with braindead.",
+  "author": {
+    "name": "0xAldoLim",
+    "url": "https://github.com/0xAldoLim"
+  },
+  "homepage": "https://github.com/0xAldoLim/jstack",
+  "repository": "https://github.com/0xAldoLim/jstack",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "playbooks",
+    "agents"
+  ]
+}

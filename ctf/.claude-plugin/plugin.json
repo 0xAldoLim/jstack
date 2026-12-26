@@ -1,0 +1,17 @@
+{
+  "name": "jstack-ctf",
+  "version": "1.0.0",
+  "description": "CTF skills: web, pwn, crypto, reverse, forensics, osint, malware, misc, ai-ml. Start with slopctf.",
+  "author": {
+    "name": "0xAldoLim",
+    "url": "https://github.com/0xAldoLim"
+  },
+  "homepage": "https://github.com/0xAldoLim/jstack",
+  "repository": "https://github.com/0xAldoLim/jstack",
+  "license": "MIT",
+  "keywords": [
+    "ctf",
+    "security",
+    "skills"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "jstack",
+  "owner": {
+    "name": "0xAldoLim",
+    "url": "https://github.com/0xAldoLim"
+  },
+  "plugins": [
+    {
+      "name": "jstack",
+      "source": "./core",
+      "description": "pstack by Lauren Tan, reworked for Claude Code and Codex. Start with braindead."
+    },
+    {
+      "name": "jstack-ctf",
+      "source": "./ctf",
+      "description": "CTF skills: web, pwn, crypto, reverse, forensics, osint, malware, misc, ai-ml. Start with slopctf."
+    }
+  ]
+}
