@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Runs every check for core/. The TypeScript tests need bun and are skipped without it.
+# Runs every check for core/. The TypeScript tests need bun and node 22.18+, and are skipped without them.
 set -u
 cd "$(dirname -- "$0")" || exit 1
 py=${PYTHON:-python3}
@@ -11,9 +11,13 @@ run skills "$py" check.py
 run evals "$py" -m unittest discover -s skills/braindead/scripts/evals/tests
 if command -v bun >/dev/null 2>&1; then
     run watch-pr sh -c 'cd skills/braindead/scripts && bun install --frozen-lockfile && bun test ./watch-pr'
-    run statechart sh -c 'cd skills/statechart/scripts && bun test'
 else
-    echo "skip watch-pr and statechart tests: bun is not installed"
+    echo "skip watch-pr tests: bun is not installed"
+fi
+if node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 23 || (a === 23 && b >= 6) || (a === 22 && b >= 18) ? 0 : 1)' 2>/dev/null; then
+    run statechart sh -c 'cd skills/statechart/scripts && npm install --no-package-lock --no-audit --no-fund && npm test'
+else
+    echo "skip statechart tests: they need node 22.18 or newer"
 fi
 wait
 bad=0
