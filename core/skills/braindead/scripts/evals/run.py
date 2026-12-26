@@ -411,7 +411,7 @@ def run_trial(task, arm, trial, keep=False):
         "error": None,
     }
     errors = []
-    tmp_root = tempfile.mkdtemp(prefix="orchaex-eval-")
+    tmp_root = tempfile.mkdtemp(prefix="jstack-eval-")
     workspace = os.path.join(tmp_root, "work")
     try:
         shutil.copytree(task["fixture"], workspace)

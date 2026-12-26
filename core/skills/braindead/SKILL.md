@@ -14,7 +14,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 The remaining triggers live only here:
 
-- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
+- First message → restate the user's goal and the smallest change that meets it, then proceed. If only the user can settle something, ask it all in one short batch here, then run without check-ins. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Starting any agent, whether a subagent or a separate session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `joji-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
@@ -24,7 +24,7 @@ The remaining triggers live only here:
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook, not a built-in PR watcher. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
-- Long or unattended work → **show-me-your-work**.
+- Long or unattended work → **show-me-your-work**. Say what is done and what is left as each phase ends, so the user never has to ask.
 
 ## Principles
 
@@ -71,15 +71,17 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
+**Just do it.** Use any MCP tool. Reversible work proceeds without asking. Do the whole job and hand back something ready to use, not instructions for the user to finish it.
 
-**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
+**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages. Pause for a push, a publish, a merge, or a message to anyone too, unless the user asked for it or picked a playbook that does it. Add to the user's existing files and settings instead of replacing them, and back up what you must replace.
 
 **Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 
 ## Subagents
+
+**Spend agents only where they pay.** A run with several agents costs many times the tokens of one. A question, a quick edit, or a fix in one or two files gets no subagent, even where a playbook step says to delegate. Fan out when the work crosses three or more files, splits into independent parts, needs a security verdict, or would flood the main context. Before you add a reviewer, ask whether a test or script would catch the same thing. Cut agents and review rounds to save tokens, never the verification.
 
 **Use the `joji-agent` agent for any subagent you spawn directly inside a playbook step.** Without that agent type, spawn a general-purpose agent with `references/joji-agent.md` as its brief. The chat that receives `/braindead` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own agent type. Respect it.
 
@@ -103,10 +105,10 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 ## Writing the reply
 
-Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
+Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess), and keep what an agent claimed apart from what you verified. Never hand the human a check you could run.
 
 ## Playbooks
 
 Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
-Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Security audit, Opening a PR.

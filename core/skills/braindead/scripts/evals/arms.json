@@ -5,8 +5,8 @@
     "prompt_prefix": ""
   },
   {
-    "name": "orchaex",
+    "name": "jstack",
     "argv": ["claude", "-p", "--output-format", "json"],
-    "prompt_prefix": "/orchestrator-executor "
+    "prompt_prefix": "/jstack:braindead "
   }
 ]

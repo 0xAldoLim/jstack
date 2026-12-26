@@ -26,7 +26,7 @@ def fake(name, *extra):
 
 class HarnessTestCase(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp(prefix="orchaex-eval-test-")
+        self.tmp = tempfile.mkdtemp(prefix="jstack-eval-test-")
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.tasks_dir = os.path.join(self.tmp, "tasks")
         self.out_dir = os.path.join(self.tmp, "results")
@@ -78,8 +78,8 @@ class ShippedFilesTest(unittest.TestCase):
         by_name = {a["name"]: a for a in arms}
         argv = ["claude", "-p", "--output-format", "json"]
         self.assertEqual(by_name["solo"], {"name": "solo", "argv": argv, "prompt_prefix": ""})
-        self.assertEqual(by_name["orchaex"], {
-            "name": "orchaex", "argv": argv, "prompt_prefix": "/orchestrator-executor "})
+        self.assertEqual(by_name["jstack"], {
+            "name": "jstack", "argv": argv, "prompt_prefix": "/jstack:braindead "})
 
     def test_example_task_loads_and_fixture_fails_as_shipped(self):
         tasks = run.load_tasks(os.path.join(EVALS_DIR, "tasks"))
@@ -155,7 +155,7 @@ class TrialOutcomeTest(HarnessTestCase):
         fixture = os.path.join(self.tasks_dir, "example-fix-off-by-one", "fixture")
         self.assertNotEqual(os.path.normcase(os.path.realpath(seen["cwd"])),
                             os.path.normcase(os.path.realpath(fixture)))
-        self.assertEqual(os.path.basename(os.path.dirname(seen["cwd"]))[:13], "orchaex-eval-")
+        self.assertEqual(os.path.basename(os.path.dirname(seen["cwd"]))[:12], "jstack-eval-")
         # Workspace deleted after the trial without --keep.
         self.assertFalse(os.path.exists(seen["cwd"]))
 
@@ -182,7 +182,7 @@ class TrialOutcomeTest(HarnessTestCase):
 
     def test_missing_binary_recorded_not_raised(self):
         code, _out, _err, recs = self.run_eval(
-            [{"name": "ghost", "argv": ["orchaex-no-such-agent-binary-xyz", "-p"]}])
+            [{"name": "ghost", "argv": ["jstack-no-such-agent-binary-xyz", "-p"]}])
         self.assertEqual(code, 0)
         rec = recs[0]
         self.assertFalse(rec["passed"])
@@ -323,7 +323,7 @@ class ChecksOverlayTest(HarnessTestCase):
         self.add_marker_task("marker")
         arms = [
             {"name": "crash", "argv": [sys.executable, "-c", "import sys; sys.exit(4)"]},
-            {"name": "ghost", "argv": ["orchaex-no-such-agent-binary-xyz"]},
+            {"name": "ghost", "argv": ["jstack-no-such-agent-binary-xyz"]},
         ]
         code, _o, _e, recs = self.run_eval(arms, "--task", "marker")
         self.assertEqual(code, 0)

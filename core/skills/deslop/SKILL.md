@@ -19,4 +19,5 @@ Check the diff against main and remove AI-generated slop introduced in the branc
 
 - Keep behavior unchanged unless fixing a clear bug.
 - Prefer minimal, focused edits over broad rewrites.
+- Touch only the lines the branch changed.
 - Keep the final summary concise (1-3 sentences).

@@ -1,12 +1,12 @@
 ---
 name: technical-writing
-description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
+description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, commit messages, or CTF writeups."
 disable-model-invocation: true
 ---
 
 # Technical writing
 
-Write so a tired engineer understands on the first read.
+Write so a tired engineer understands on the first read. Match the job first. A solved CTF challenge gets a writeup, per [`references/ctf-writeup.md`](references/ctf-writeup.md). Docs, RFCs, readmes, PR descriptions, and commit messages use the layers below. A report, a lab writeup, or a security advisory uses the same sentence rules with the format its reader expects.
 
 - Cut every word that does no work.
 - Use the short, everyday word: "use", not "utilize".
@@ -22,7 +22,7 @@ Write so a tired engineer understands on the first read.
 
 ## Pick the mode first (Diátaxis)
 
-One document, one mode. Don't mix modes. Split and link instead.
+One document, one mode. Don't mix modes. Split and link instead. A CTF writeup is the exception. Its template already fixes the order, so skip this layer.
 
 - **Tutorial: learning by doing.** Say what the learner will build. Every step produces a visible result, and you say what they should see. Explanation gets one clause and a link.
 - **How-to: steps to a goal.** Solve the reader's problem. Assume competence. Action only. Allow forks. Name the guide by the task.
@@ -65,6 +65,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 ## Voice and repo specifics
 
 - Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
-- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
+- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. Credit the people who wrote the change, and never list an AI as author or co-author. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
+- A personal project's readme keeps its owner's voice, lowercase and first person included. There, voice beats the Google and STE rules, but the facts still have to be right.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.

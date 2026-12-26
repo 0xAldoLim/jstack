@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Unslop
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
+Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone. When the writer types in lowercase and short plain words, keep it that way, and don't add slang they wouldn't use.
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
